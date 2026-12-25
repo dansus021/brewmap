@@ -14,3 +14,9 @@
 ## English
 
 50 public coffee venue listings, split evenly between Batu City and Malang City. Each sourceUrls array starts with the venue's EatOut page. Map links, coordinates, business contacts, estimated spending and facilities come from public listings. Additional sources cover selected menus, social links and coffee categories. No owner verification is implied. Hours run Monday through Sunday in Western Indonesian Time. Null means unlisted. Spending is per guest in rupiah, not a menu price. Missing tags are unknown. Confirm details before visiting.
+
+## Referensi harga dan akun
+
+priceReference memakai IDR per item. Jenis receipt berasal dari struk pengunjung dengan tanggal pembelian, sedangkan delivery berasal dari daftar pesan antar pihak ketiga. Harga tersebut hanya referensi historis dan tidak menunjukkan harga makan di tempat saat ini. Sumber tambahan berupa tautan pada situs Janus dan Amstirdam dipakai untuk akun Instagram, TikTok, dan Facebook kedua kedai.
+
+Item prices in IDR are historical receipt or third-party delivery references only. They are not current dine-in quotes. Social profiles for Janus and Amstirdam were linked from their websites.

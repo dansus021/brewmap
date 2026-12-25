@@ -213,7 +213,7 @@
       "lng": 112.527387,
       "googleMaps": "https://maps.google.com/?cid=14513781290864946281",
       "phone": "+6285111403038",
-      "instagram": null,
+      "instagram": "https://www.instagram.com/januscoffee/",
       "hours": [
         "09:00–22:00",
         "09:00–22:00",
@@ -249,7 +249,9 @@
         "https://eatout.id/tempat/janus-coffee-and-roastery-batu-kota-alun-alun",
         "https://janus.coffee/"
       ],
-      "sourceUpdated": "2026-12-20"
+      "sourceUpdated": "2026-12-20",
+      "tiktok": "https://www.tiktok.com/@januscoffee",
+      "facebook": "https://facebook.com/januscoffee"
     },
     {
       "id": "circle-q-coffee-more-kota-batu-batu-kota-alun-alun",
@@ -431,7 +433,7 @@
       ],
       "sourceUrls": [
         "https://eatout.id/tempat/stoffel-coffee-batu-kota-alun-alun",
-        "https://eatout.id/tempat/haya-espresso-bar-sawojajar-blimbing"
+        "https://radarbatu.jawapos.com/amp/wisata-kuliner/2509190001/menikmati-waktu-dengan-tenang-rekomendasi-slow-bar-di-kota-batu-yang-cocok-untuk-nongkrong-santai-sambil-menyeruput-kopi"
       ],
       "sourceUpdated": "2026-12-20"
     },
@@ -1013,7 +1015,9 @@
       "spend": "Rp25rb–Rp50rb",
       "menu": [
         "Raspberry croissant",
-        "Kopi"
+        "Kopi",
+        "Cheesecake",
+        "Chocolate Mint"
       ],
       "tags": [
         "bakery",
@@ -1027,9 +1031,19 @@
         "social"
       ],
       "sourceUrls": [
-        "https://eatout.id/tempat/bleu-pastry-coffee-dieng-tidar-sukun"
+        "https://eatout.id/tempat/bleu-pastry-coffee-dieng-tidar-sukun",
+        "https://www.lemon8-app.com/%40ditaayuanitaa/7516014404589339143?region=id"
       ],
-      "sourceUpdated": "2026-12-20"
+      "sourceUpdated": "2026-12-20",
+      "priceReference": {
+        "kind": "receipt",
+        "date": "2025-06-05",
+        "source": "https://www.lemon8-app.com/%40ditaayuanitaa/7516014404589339143?region=id",
+        "items": {
+          "Cheesecake": 40000,
+          "Chocolate Mint": 25000
+        }
+      }
     },
     {
       "id": "amstirdam-coffee-roastery-soekarno-hatta-lowokwaru",
@@ -1085,7 +1099,9 @@
         "https://amstirdamcoffe.com/visit",
         "https://amstirdamcoffe.com/menu"
       ],
-      "sourceUpdated": "2026-12-20"
+      "sourceUpdated": "2026-12-20",
+      "tiktok": "https://www.tiktok.com/@amstirdamcoffee",
+      "facebook": "https://www.facebook.com/amstirdam.coffee/"
     },
     {
       "id": "alps-dessert-coffee-galunggung-dieng-tidar-sukun",
@@ -1335,7 +1351,16 @@
       "menu": [
         "Kopi Susu Jaya",
         "Pastel",
-        "Risoles"
+        "Risoles",
+        "Kopi Susu Mantap Jaya",
+        "Cokelat Almond",
+        "Cokelat Hazelnut",
+        "Cokelat Original",
+        "Matcha",
+        "Thai Tea",
+        "Rose Tea",
+        "Coffee Soda Tradisional",
+        "Rice Box Kare Penang"
       ],
       "tags": [
         "pastry",
@@ -1347,9 +1372,27 @@
         "social"
       ],
       "sourceUrls": [
-        "https://eatout.id/tempat/toko-kopi-jaya-ijen-kayutangan-ijen-klojen"
+        "https://eatout.id/tempat/toko-kopi-jaya-ijen-kayutangan-ijen-klojen",
+        "https://menukuliner.net/menu/708026/toko-kopi-jaya-ijen"
       ],
-      "sourceUpdated": "2026-12-20"
+      "sourceUpdated": "2026-12-20",
+      "priceReference": {
+        "kind": "delivery",
+        "date": null,
+        "source": "https://menukuliner.net/menu/708026/toko-kopi-jaya-ijen",
+        "items": {
+          "Kopi Susu Mantap Jaya": 18000,
+          "Kopi Susu Jaya": 18000,
+          "Cokelat Almond": 18000,
+          "Cokelat Hazelnut": 18000,
+          "Cokelat Original": 18000,
+          "Matcha": 18000,
+          "Thai Tea": 18000,
+          "Rose Tea": 18000,
+          "Coffee Soda Tradisional": 18000,
+          "Rice Box Kare Penang": 32000
+        }
+      }
     },
     {
       "id": "nakoa-soekarno-hatta-lowokwaru",
