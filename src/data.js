@@ -577,5 +577,184 @@ export function budgetLabel(id) {
   if (id === "hemat") return "Hemat";
   if (id === "sedang") return "Sedang";
   if (id === "lega") return "Lebih longgar";
+  if (id === "under25") return "Di bawah Rp25 rb";
+  if (id === "25-50") return "Rp25–50 rb";
+  if (id === "50-75") return "Rp50–75 rb";
+  if (id === "over75") return "Di atas Rp75 rb";
   return id;
+}
+
+export const TYPES = [
+  { id: "semua", label: "Semua jenis" },
+  { id: "coffee-shop", label: "Coffee shop" },
+  { id: "cafe", label: "Café" },
+  { id: "warkop", label: "Warkop" },
+  { id: "roastery", label: "Roastery" },
+];
+
+export const MENUS = [
+  { id: "semua", label: "Semua menu" },
+  { id: "v60", label: "V60" },
+  { id: "kopi-susu", label: "Kopi susu" },
+  { id: "matcha", label: "Matcha" },
+  { id: "cold-brew", label: "Cold brew" },
+  { id: "pastry", label: "Pastry" },
+];
+
+export const VIEWS = [
+  { id: "semua", label: "Semua view" },
+  { id: "mountain", label: "Gunung" },
+  { id: "garden", label: "Taman" },
+  { id: "city", label: "Kota" },
+  { id: "outdoor", label: "Outdoor" },
+];
+
+export const BUDGET_BANDS = [
+  { id: "semua", label: "Semua budget" },
+  { id: "under25", label: "Di bawah Rp25 rb" },
+  { id: "25-50", label: "Rp25–50 rb" },
+  { id: "50-75", label: "Rp50–75 rb" },
+  { id: "over75", label: "Di atas Rp75 rb" },
+];
+
+export const BUDGET_BANDS_SHORT = [
+  { id: "semua", label: "Semua budget" },
+  { id: "under25", label: "< Rp25 rb" },
+  { id: "25-50", label: "Rp25–50 rb" },
+  { id: "50-75", label: "Rp50–75 rb" },
+  { id: "over75", label: "> Rp75 rb" },
+];
+
+export const ACTIVITY = [
+  { id: "semua", label: "Semua suasana" },
+  { id: "wfc", label: "WFC" },
+  { id: "nongkrong", label: "Nongkrong" },
+  { id: "date", label: "Date" },
+  { id: "keluarga", label: "Keluarga" },
+  { id: "tenang", label: "Tenang" },
+];
+
+export const MOOD_TILES = [
+  { id: "specialty", label: "Specialty Coffee", photo: "/photos/cat-specialty.jpg", w: 1920, h: 1280, pos: "52% 58%", filters: { category: "specialty" } },
+  { id: "warkop", label: "Warkop", photo: "/photos/warkop-warung.jpg", w: 960, h: 720, pos: "50% 45%", filters: { type: "warkop" } },
+  { id: "work", label: "Work From Café", photo: "/photos/cat-work.jpg", w: 1920, h: 1280, pos: "46% 55%", filters: { mood: "wfc" } },
+  { id: "hidden", label: "Hidden Gems", photo: "/photos/cat-hidden.jpg", w: 1920, h: 1440, pos: "42% 48%", filters: { category: "hidden" } },
+  { id: "view", label: "Coffee with a View", photo: "/photos/cat-view.jpg", w: 1920, h: 1280, pos: "48% 42%", filters: { category: "view" } },
+  { id: "bakery", label: "Pastry & Bakery", photo: "/photos/croissant-shop.jpg", w: 1920, h: 1440, pos: "48% 62%", filters: { category: "bakery" } },
+  { id: "outdoor", label: "Outdoor", photo: "/photos/bromo-view.jpg", w: 1920, h: 1280, pos: "50% 40%", filters: { view: "outdoor" } },
+  { id: "pet", label: "Pet Friendly", photo: "/photos/cafe-cozy.jpg", w: 1920, h: 2876, pos: "50% 40%", filters: { pet: "ya" } },
+];
+
+export const COLLECTIONS = [
+  {
+    id: "gunung",
+    title: "Ngopi sambil lihat gunung",
+    lead: "Titik contoh yang di katalog ini ditandai punya view.",
+    photo: "/photos/cat-view.jpg",
+    w: 1920,
+    h: 1280,
+    pos: "48% 42%",
+    match: (place) => place.categories.includes("view"),
+  },
+  {
+    id: "nugas",
+    title: "Tempat nugas yang nyaman",
+    lead: "Titik contoh yang di katalog ini ditandai untuk kerja.",
+    photo: "/photos/cat-work.jpg",
+    w: 1920,
+    h: 1280,
+    pos: "46% 55%",
+    match: (place) => place.categories.includes("work") || place.moods.includes("kerja"),
+  },
+  {
+    id: "hemat",
+    title: "Kopi enak tanpa bikin dompet nangis",
+    lead: "Titik contoh dengan kisaran per orang di bawah Rp25 rb. Bukan harga resmi.",
+    photo: "/photos/cat-budget.jpg",
+    w: 1920,
+    h: 1280,
+    pos: "46% 52%",
+    match: (place) => place.budget === "hemat",
+  },
+];
+
+export const POSTCARDS = [
+  { src: "/photos/pourover-manual.jpg", w: 1920, h: 1278, alt: "Tuang pour-over, foto ilustrasi", pos: "58% 42%" },
+  { src: "/photos/cat-view.jpg", w: 1920, h: 1280, alt: "Sawah dan gunung, foto ilustrasi", pos: "48% 42%" },
+  { src: "/photos/croissant-latte.jpg", w: 1920, h: 1446, alt: "Croissant dan latte, foto ilustrasi", pos: "50% 55%" },
+];
+
+function menuTags(place) {
+  const text = place.menu.map((item) => item.name.toLowerCase()).join(" ");
+  const tags = [];
+  if (/(v60|pour over|manual brew|filter|batch brew)/.test(text)) tags.push("v60");
+  if (/kopi susu/.test(text)) tags.push("kopi-susu");
+  if (/matcha/.test(text)) tags.push("matcha");
+  if (/cold brew/.test(text)) tags.push("cold-brew");
+  if (/(roti|croissant|toast|bread|pain|roll|pastry|cheesecake)/.test(text) || place.categories.includes("bakery")) tags.push("pastry");
+  return tags;
+}
+
+function placeType(place) {
+  if (place.categories.includes("warkop")) return "warkop";
+  if (place.categories.includes("roastery")) return "roastery";
+  if (place.categories.includes("bakery")) return "cafe";
+  return "coffee-shop";
+}
+
+function placeViews(place) {
+  if (!place.categories.includes("view")) return place.city === "malang" ? ["city"] : ["outdoor"];
+  return place.city === "batu" ? ["mountain", "outdoor"] : ["city", "outdoor"];
+}
+
+function activityTags(place) {
+  const tags = [];
+  if (place.moods.includes("kerja") || place.categories.includes("work")) tags.push("wfc");
+  if (place.moods.includes("teman") || place.moods.includes("cepat")) tags.push("nongkrong");
+  if (place.moods.includes("ngedate") || place.categories.includes("date")) tags.push("date");
+  if (place.moods.includes("keluarga")) tags.push("keluarga");
+  if (place.moods.includes("santai")) tags.push("tenang");
+  return tags;
+}
+
+function budgetBand(place) {
+  if (place.budget === "hemat") return "under25";
+  if (place.budget === "sedang") return "25-50";
+  return "50-75";
+}
+
+function cheapestItem(place) {
+  const priced = place.menu
+    .map((item) => {
+      const n = Number(String(item.price).replace(/[^\d]/g, ""));
+      return Number.isFinite(n) ? { name: item.name, price: item.price, n } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.n - b.n);
+  return priced[0] ?? null;
+}
+
+export function enrichPlace(place) {
+  return {
+    ...place,
+    type: placeType(place),
+    menus: menuTags(place),
+    views: placeViews(place),
+    activities: activityTags(place),
+    band: budgetBand(place),
+    cheapest: cheapestItem(place),
+    minOrder: null,
+    petFriendly: null,
+  };
+}
+
+export const CATALOG = PLACES.map(enrichPlace);
+
+export function typeLabel(id) {
+  return TYPES.find((item) => item.id === id)?.label ?? id;
+}
+
+export function directionsUrl(place) {
+  const query = `${place.name} ${cityLabel(place.city)}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
