@@ -159,8 +159,14 @@ function filteredPlaces() {
   return PLACES.filter((place) => matches(place, state.filters));
 }
 
+function assetUrl(path) {
+  if (!path) return path;
+  if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("blob:")) return path;
+  return `${import.meta.env.BASE_URL}${String(path).replace(/^\//, "")}`;
+}
+
 function shotImg(shot, alt, extra = "") {
-  return `<img src="${shot.src}" alt="${escapeHtml(alt)}" width="${shot.w}" height="${shot.h}" style="object-position:${shot.pos}" ${extra} />`;
+  return `<img src="${assetUrl(shot.src)}" alt="${escapeHtml(alt)}" width="${shot.w}" height="${shot.h}" style="object-position:${shot.pos}" ${extra} />`;
 }
 
 function saveIcon(saved) {
@@ -170,7 +176,7 @@ function saveIcon(saved) {
 }
 
 function brandMark() {
-  return `<img src="/logo-mark.jpg" alt="" width="40" height="40" />`;
+  return `<img src="${assetUrl("/logo-mark.jpg")}" alt="" width="40" height="40" />`;
 }
 
 function navLink(href, label, current) {
@@ -290,7 +296,7 @@ function mapPanel(places) {
         <span class="is-batu"><i aria-hidden="true"></i>Batu</span>
       </p>
       <div class="map-stage">
-        <img class="map-base" src="${MAP_IMAGE.src}" alt="Peta OpenStreetMap Batu dan Malang" width="${MAP_IMAGE.w}" height="${MAP_IMAGE.h}" />
+        <img class="map-base" src="${assetUrl(MAP_IMAGE.src)}" alt="Peta OpenStreetMap Batu dan Malang" width="${MAP_IMAGE.w}" height="${MAP_IMAGE.h}" />
         ${pins}
         <p class="map-attr">© OpenStreetMap contributors</p>
       </div>
@@ -347,7 +353,7 @@ function categoryRail() {
           const cat = CATEGORIES.find((item) => item.id === tile.id);
           return `
             <button class="cat-tile" type="button" data-need='${JSON.stringify({ category: tile.id })}'>
-              <img src="${tile.photo}" alt="" width="${tile.w}" height="${tile.h}" style="object-position:${tile.pos}" loading="lazy" />
+              <img src="${assetUrl(tile.photo)}" alt="" width="${tile.w}" height="${tile.h}" style="object-position:${tile.pos}" loading="lazy" />
               <span>${escapeHtml(cat.label)}</span>
             </button>
           `;
@@ -396,8 +402,8 @@ function homeView() {
   return `
     <section class="hero">
       <picture>
-        <source media="(max-width: 720px)" srcset="${PHOTOS.heroMobile.src}" />
-        <img class="hero-photo" src="${PHOTOS.hero.src}" alt="${escapeHtml(PHOTOS.hero.alt)}" width="${PHOTOS.hero.w}" height="${PHOTOS.hero.h}" fetchpriority="high" data-hero-desktop-alt="${escapeHtml(PHOTOS.hero.alt)}" data-hero-mobile-alt="${escapeHtml(PHOTOS.heroMobile.alt)}" />
+        <source media="(max-width: 720px)" srcset="${assetUrl(PHOTOS.heroMobile.src)}" />
+        <img class="hero-photo" src="${assetUrl(PHOTOS.hero.src)}" alt="${escapeHtml(PHOTOS.hero.alt)}" width="${PHOTOS.hero.w}" height="${PHOTOS.hero.h}" fetchpriority="high" data-hero-desktop-alt="${escapeHtml(PHOTOS.hero.alt)}" data-hero-mobile-alt="${escapeHtml(PHOTOS.heroMobile.alt)}" />
       </picture>
       <div class="hero-copy">
         <h1>Mau ngopi di mana hari ini?</h1>
