@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Ilustrasi dataran Batu dan Malang, bukan peta akurat">
+  <rect width="640" height="480" fill="#efe6d6"/>
+  <ellipse cx="320" cy="390" rx="250" ry="48" fill="#e2d3bc"/>
+  <path d="M70 310 C120 180 210 150 280 210 C330 150 430 140 520 230 C560 270 540 330 470 350 C360 390 180 380 70 310 Z" fill="#b7c9ae"/>
+  <path d="M120 300 C160 210 230 190 280 230 C250 270 180 300 120 300 Z" fill="#8eaa86"/>
+  <path d="M300 250 C360 190 450 200 500 250 C470 290 360 300 300 250 Z" fill="#9bb394"/>
+  <path d="M150 300 C230 270 340 275 470 310" fill="none" stroke="#f7f2e9" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#6f9470">
+    <path d="M168 268 l10 -28 l10 28 z"/>
+    <path d="M210 250 l12 -34 l12 34 z"/>
+    <path d="M430 268 l10 -28 l10 28 z"/>
+    <path d="M470 286 l9 -24 l9 24 z"/>
+  </g>
+  <g>
+    <rect x="188" y="248" width="28" height="18" rx="2" fill="#f3e6d4"/>
+    <path d="M184 248 l18 -14 l18 14 z" fill="#5d7d86"/>
+    <rect x="448" y="262" width="28" height="18" rx="2" fill="#f3e6d4"/>
+    <path d="M444 262 l18 -14 l18 14 z" fill="#d9634c"/>
+  </g>
+  <g fill="#d9634c">
+    <circle cx="456" cy="246" r="7"/>
+    <rect x="453" y="252" width="6" height="12" rx="2"/>
+  </g>
+  <g fill="#5d7d86">
+    <circle cx="204" cy="232" r="7"/>
+    <rect x="201" y="238" width="6" height="12" rx="2"/>
+  </g>
+  <text x="168" y="214" fill="#30241f" font-family="Georgia, serif" font-size="18">Batu</text>
+  <text x="430" y="236" fill="#30241f" font-family="Georgia, serif" font-size="18">Malang</text>
+</svg>

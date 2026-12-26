@@ -1,50 +1,63 @@
 import "./styles.css";
 import {
-  BUDGETS,
-  CATEGORIES,
-  CATEGORY_TILES,
+  BUDGET_BANDS,
+  CATALOG,
   CITIES,
-  FEATURED_IDS,
+  COLLECTIONS,
   MAP_BOUNDS,
   MAP_IMAGE,
-  MOODS,
-  NEED_SHORTCUTS,
   PHOTO_CREDITS,
-  PHOTOS,
-  PLACES,
-  budgetLabel,
+  FACILITIES, days,
   categoryLabel,
   cityLabel,
-  placeShot,
+
 } from "./data.js";
+import { en, tr, translate } from "./language.js";
+import { groups, cover, masthead, bindAtlas, initialCity } from "./atlas.js";
+
+import { searchPlaces, bindFinder, queryCity } from "./search.js";
+import { cardImage, gallery, summary, discussion, bindVenue } from "./venue.js";
+import "./venue.css";
 
 const SAVED_KEY = "brewmap-saved";
+const VISITED_KEY = "brewmap-visited";
 const SUGGEST_KEY = "brewmap-suggestions";
+const COMPARE_KEY = "brewmap-compare";
+const THEME_KEY = "brewmap-theme";
 
 const defaultFilters = () => ({
   q: "",
-  city: "semua",
-  category: "semua",
+  city: initialCity(),
+  type: "semua",
+  menu: "semua",
   budget: "semua",
   mood: "semua",
+  view: "semua",
+  facility:"semua",
 });
 
 const state = {
   route: parseRoute(),
-  filters: defaultFilters(),
+  filters: {...defaultFilters(),...JSON.parse(sessionStorage.getItem("lang-filters")||"{}")},
   selectedPin: null,
-  mobilePane: "list",
+  mobilePane: parseRoute().name==="map"?"map":"list",
   suggestNotice: "",
+  diorama: null,
 };
+
+sessionStorage.removeItem("lang-filters");
 
 function parseRoute() {
   const hash = location.hash.replace(/^#/, "") || "/";
   const parts = hash.split("/").filter(Boolean);
   if (parts[0] === "tempat" && parts[1]) return { name: "place", id: parts[1] };
   if (parts[0] === "tersimpan") return { name: "saved" };
-  if (parts[0] === "usul") return { name: "suggest" };
+  if (parts[0] === "usul" || parts[0] === "kontribusi") return { name: "suggest" };
   if (parts[0] === "peta") return { name: "map" };
   if (parts[0] === "jelajah") return { name: "explore" };
+  if (parts[0] === "koleksi" && parts[1]) return { name: "collection", id: parts[1] };
+  if (parts[0] === "koleksi") return { name: "collections" };
+  if (parts[0] === "bandingkan") return { name: "compare" };
   return { name: "home" };
 }
 
@@ -57,33 +70,40 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function readSaved() {
+function assetUrl(path) {
+  if (!path) return path;
+  if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("blob:")) return path;
+  return `${import.meta.env.BASE_URL}${String(path).replace(/^\//, "")}`;
+}
+
+function readList(key) {
   try {
-    const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+    const raw = JSON.parse(localStorage.getItem(key) || "[]");
     return Array.isArray(raw) ? raw : [];
   } catch {
     return [];
   }
 }
 
-function writeSaved(ids) {
-  localStorage.setItem(SAVED_KEY, JSON.stringify(ids));
+function writeList(key, ids) {
+  localStorage.setItem(key, JSON.stringify(ids));
 }
 
-function toggleSaved(id) {
-  const saved = new Set(readSaved());
-  if (saved.has(id)) saved.delete(id);
-  else saved.add(id);
-  writeSaved([...saved]);
+function toggleIn(key, id, limit = 40) {
+  const next = new Set(readList(key));
+  if (next.has(id)) next.delete(id);
+  else next.add(id);
+  writeList(key, [...next].slice(0, limit));
 }
 
-function readSuggestions() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(SUGGEST_KEY) || "[]");
-    return Array.isArray(raw) ? raw : [];
-  } catch {
-    return [];
-  }
+function currentTheme() {
+  return document.documentElement.dataset.mode === "dark" ? "dark" : "light";
+}
+
+function applyTheme(mode) {
+  const next = mode === "dark" ? "dark" : "light";
+  document.documentElement.dataset.mode = next;
+  localStorage.setItem(THEME_KEY, next);
 }
 
 function lonToX(lon) {
@@ -102,10 +122,7 @@ function project(lat, lng) {
   const y1 = latToY(MAP_BOUNDS.south);
   const x = ((lonToX(lng) - x0) / (x1 - x0)) * 100;
   const y = ((latToY(lat) - y0) / (y1 - y0)) * 100;
-  return {
-    x: Math.min(94, Math.max(6, x)),
-    y: Math.min(92, Math.max(8, y)),
-  };
+  return { x: Math.min(94, Math.max(6, x)), y: Math.min(92, Math.max(8, y)) };
 }
 
 function layoutPins(places) {
@@ -119,12 +136,10 @@ function layoutPins(places) {
         const min = 7.2;
         if (dist < min) {
           const push = (min - dist) / 2;
-          const nx = dx / dist;
-          const ny = dy / dist;
-          pts[i].x -= nx * push;
-          pts[i].y -= ny * push;
-          pts[j].x += nx * push;
-          pts[j].y += ny * push;
+          pts[i].x -= (dx / dist) * push;
+          pts[i].y -= (dy / dist) * push;
+          pts[j].x += (dx / dist) * push;
+          pts[j].y += (dy / dist) * push;
         }
       }
     }
@@ -137,46 +152,34 @@ function layoutPins(places) {
 }
 
 function matches(place, filters) {
-  const q = filters.q.trim().toLowerCase();
+
   if (filters.city !== "semua" && place.city !== filters.city) return false;
-  if (filters.category !== "semua" && !place.categories.includes(filters.category)) return false;
-  if (filters.budget !== "semua" && place.budget !== filters.budget) return false;
-  if (filters.mood !== "semua" && !place.moods.includes(filters.mood)) return false;
-  if (!q) return true;
-  const hay = [
-    place.name,
-    place.area,
-    cityLabel(place.city),
-    place.blurb,
-    ...place.categories.map(categoryLabel),
-  ]
-    .join(" ")
-    .toLowerCase();
-  return hay.includes(q);
+  for(const key of ["type","menu","mood","view","facility"]){
+    if(filters[key]!=="semua" && !place.categories.includes(filters[key]))return false;
+  }
+  if(filters.budget!=="semua" && !place.bands.includes(filters.budget))return false;
+  return true;
 }
 
 function filteredPlaces() {
-  return PLACES.filter((place) => matches(place, state.filters));
-}
-
-function assetUrl(path) {
-  if (!path) return path;
-  if (/^(?:[a-z]+:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("blob:")) return path;
-  return `${import.meta.env.BASE_URL}${String(path).replace(/^\//, "")}`;
+  return searchPlaces(state.filters.q, place => matches(place, state.filters));
 }
 
 function shotImg(shot, alt, extra = "") {
   return `<img src="${assetUrl(shot.src)}" alt="${escapeHtml(alt)}" width="${shot.w}" height="${shot.h}" style="object-position:${shot.pos}" ${extra} />`;
 }
 
-function saveIcon(saved) {
-  return saved
-    ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10a1 1 0 0 1 1 1v17l-6-3.4L6 21V4a1 1 0 0 1 1-1z"/></svg>`
-    : `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" d="M7 3.8h10a.8.8 0 0 1 .8.8v15.2L12 16.6 6.2 19.8V4.6A.8.8 0 0 1 7 3.8z"/></svg>`;
-}
-
-function brandMark() {
-  return `<img src="${assetUrl("/logo-mark.jpg")}" alt="" width="40" height="40" />`;
+function icon(name) {
+  const icons = {
+    save: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M7 4h10v16l-5-3-5 3z"/></svg>`,
+    saved: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10v16l-5-3-5 3z"/></svg>`,
+    sun: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>`,
+    moon: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M16 4.5A8 8 0 1 0 19.5 16 6.5 6.5 0 0 1 16 4.5z"/></svg>`,
+    home: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M4 11.5 12 5l8 6.5V20H4z"/></svg>`,
+    map: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M9 5 4 7v12l5-2 6 2 5-2V5l-5 2z"/></svg>`,
+    plus: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 5v14M5 12h14"/></svg>`,
+  };
+  return icons[name] || "";
 }
 
 function navLink(href, label, current) {
@@ -186,72 +189,72 @@ function navLink(href, label, current) {
 function chrome(content) {
   const route = state.route.name;
   const home = route === "home";
-  const explore = route === "explore" || route === "map" || route === "place";
-  const overHero = home;
+  const theme = currentTheme();
   return `
     <a class="skip" href="#isi">Langsung ke isi</a>
-    <div class="app-shell ${overHero ? "is-home" : ""}">
-      <header class="topbar ${overHero ? "is-over" : ""}">
-        <a class="brand" href="#/" aria-label="BrewMap beranda">
-          <span class="brand-mark">${brandMark()}</span>
-          <span class="brand-copy">
-            <span class="brand-name">BrewMap</span>
-            <span class="brand-place">Batu dan Malang</span>
-          </span>
-        </a>
+    <div class="app-shell">
+      <header class="topbar">
+        ${masthead(state.filters.city)}
         <nav class="nav-desktop" aria-label="Utama">
           ${navLink("#/", "Beranda", home)}
-          ${navLink("#/jelajah", "Jelajah", explore)}
-          ${navLink("#/tersimpan", "Tersimpan", route === "saved")}
-          ${navLink("#/usul", "Usulkan", route === "suggest")}
+          ${navLink("#/jelajah", "Jelajah", route==="explore" || route==="place")}
+          ${navLink("#/peta", "Peta", route==="map")}
+          ${navLink("#/tersimpan", icon("save")+" Tersimpan", route==="saved")}
         </nav>
+        <button class="language" aria-label="${en?"Bahasa Indonesia":"English"}">${en?"ID":"EN"}</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="${theme === "dark" ? "Pakai mode terang" : "Pakai mode gelap"}">${theme === "dark" ? icon("sun") : icon("moon")}</button>
       </header>
-      <main class="main" id="isi">${content}</main>
+      <main class="main" id="isi" tabindex="-1">${content}</main>
       <footer class="site-foot">
+        <div class="foot-grid">
+          <p class="foot-brand">BrewMap membantu memilih tempat ngopi di Batu dan Malang. Kota lain belum dicakup.</p>
+          <nav class="foot-nav" aria-label="Tautan kaki">
+            <a href="#/jelajah">Jelajah</a>
+            <a href="#/koleksi">Koleksi</a>
+            <a href="#/tersimpan">Tersimpan</a>
+            <a href="#/kontribusi">Kontribusi</a>
+            <a href="#/bandingkan">Bandingkan</a>
+          </nav>
+        </div>
         <p class="photo-credits" data-credits>${escapeHtml(PHOTO_CREDITS)}</p>
         <p class="footer-mini">© 2026 BrewMap Made with Love ❤️ Coffee ☕ and AI 🧠. Powered by Mg-Project Indonesia</p>
       </footer>
       <nav class="nav-mobile" aria-label="Utama seluler">
-        ${navLink("#/", "Beranda", home)}
-        ${navLink("#/jelajah", "Jelajah", explore)}
-        ${navLink("#/tersimpan", "Simpan", route === "saved")}
-        ${navLink("#/usul", "Usul", route === "suggest")}
+        <a class="nav-link" href="#/" ${home ? 'aria-current="page"' : ""}>${icon("home")}<span>Beranda</span></a>
+        <a class="nav-link" href="#/peta" ${route === "map" || route === "explore" ? 'aria-current="page"' : ""}>${icon("map")}<span>Peta</span></a>
+        <a class="nav-link" href="#/kontribusi" ${route === "suggest" ? 'aria-current="page"' : ""}>${icon("plus")}<span>Kontribusi</span></a>
+        <a class="nav-link" href="#/tersimpan" ${route === "saved" ? 'aria-current="page"' : ""}>${icon("save")}<span>Tersimpan</span></a>
       </nav>
     </div>
   `;
 }
 
-function sampleBanner() {
-  return `
-    <aside class="sample-banner">
-      <strong>Katalog contoh, belum diverifikasi.</strong>
-      <span>Jam buka, harga, menu, dan alamat di versi ini hanya contoh. Foto di kartu adalah ilustrasi, bukan foto tempat itu.</span>
-    </aside>
-  `;
-}
+function visitNote(){return `<p class="form-note">${en?"Check hours and prices before visiting.":"Cek kembali jam dan harga sebelum berangkat."}</p>`}
 
 function placeCard(place, size = "std") {
-  const saved = readSaved().includes(place.id);
-  const shot = placeShot(place);
+  const saved = readList(SAVED_KEY).includes(place.id);
+  const visited = readList(VISITED_KEY).includes(place.id);
   return `
     <article class="place-card ${size === "feature" ? "is-feature" : ""}" data-city="${place.city}" data-place="${place.id}">
       <a class="card-photo" href="#/tempat/${place.id}">
-        ${shotImg(shot, `Foto ilustrasi untuk ${place.name}`)}
-        <span class="sample-chip">Data contoh</span>
+        ${cardImage(place, escapeHtml)}
       </a>
       <div class="card-body">
         <a class="card-copy" href="#/tempat/${place.id}">
           <h2>${escapeHtml(place.name)}</h2>
-          <p class="meta">${cityLabel(place.city)}, ${escapeHtml(place.area)}</p>
+          <p class="meta">${place.area===cityLabel(place.city)?tr("Kota Batu"):escapeHtml(place.area)+", "+cityLabel(place.city)}</p>
           <p class="price-line">${escapeHtml(place.price)}</p>
+          <p class="meta">${escapeHtml(place.hours)}</p>
+          ${visited ? `<p class="meta">Pernah dikunjungi di browser ini</p>` : ""}
           <div class="tags">
-            ${place.categories
-              .slice(0, 3)
-              .map((id) => `<span class="tag">${escapeHtml(categoryLabel(id))}</span>`)
-              .join("")}
+            ${place.categories.slice(0, 3).map((id) => `<span class="tag">${escapeHtml(categoryLabel(id))}</span>`).join("")}
           </div>
         </a>
-        <button class="save-btn" type="button" data-save="${place.id}" aria-pressed="${saved}" aria-label="${saved ? "Hapus dari tersimpan" : "Simpan tempat"}">${saveIcon(saved)}</button>
+        <div class="card-actions"><a href="${place.googleMaps}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+          <button class="save-btn" type="button" data-save="${place.id}" aria-pressed="${saved}" aria-label="${saved ? "Hapus dari tersimpan" : "Simpan tempat"}">${saved ? icon("saved") : icon("save")}</button>
+
+          <button class="text-btn" type="button" data-compare="${place.id}">Bandingkan</button>
+        </div>
       </div>
     </article>
   `;
@@ -262,12 +265,14 @@ function emptyState(title, text, actionHref, actionLabel) {
     <div class="empty">
       <h2>${title}</h2>
       <p>${text}</p>
-      ${actionHref ? `<p><a class="btn" href="${actionHref}">${actionLabel}</a></p>` : ""}
+      ${actionHref ? `<p><a class="btn" href="${actionHref}">${actionLabel}</a></p>` : `<p><button class="btn" type="button" data-reset>Reset filter</button></p>`}
     </div>
   `;
 }
 
 function mapPanel(places) {
+  const outside=places.filter(p=>p.lat>MAP_BOUNDS.north||p.lat<MAP_BOUNDS.south||p.lng<MAP_BOUNDS.west||p.lng>MAP_BOUNDS.east);
+  places=places.filter(p=>!outside.includes(p));
   const laid = layoutPins(places);
   const pins = places
     .map((place) => {
@@ -286,10 +291,10 @@ function mapPanel(places) {
     <section class="map-panel" aria-label="Peta Batu dan Malang">
       <div class="map-head">
         <div>
-          <strong>Peta Batu dan Malang</strong>
-          <p>Peta OpenStreetMap. Titik mengikuti filter yang aktif.</p>
+          <strong>Batu & Malang</strong>
+          <p>Posisi pin disesuaikan agar tidak bertumpuk. Buka Google Maps untuk lokasi tujuan.</p>
         </div>
-        <span class="map-count">${places.length} titik</span>
+        <span class="map-count">${places.length} ${en&&places.length===1?"pin":tr("titik")}</span>
       </div>
       <p class="map-legend">
         <span><i aria-hidden="true"></i>Malang</span>
@@ -297,231 +302,204 @@ function mapPanel(places) {
       </p>
       <div class="map-stage">
         <img class="map-base" src="${assetUrl(MAP_IMAGE.src)}" alt="Peta OpenStreetMap Batu dan Malang" width="${MAP_IMAGE.w}" height="${MAP_IMAGE.h}" />
-        ${pins}
-        <p class="map-attr">© OpenStreetMap contributors</p>
+        ${pins || `<p class="map-empty">Tidak ada titik untuk filter ini.</p>`}
+        <p class="map-attr"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
       </div>
+      ${outside.length?`<p>${tr("Di luar bingkai peta")}</p>${outside.map(p=>`<a class="offmap" href="#/tempat/${p.id}">${escapeHtml(p.name)} ↗</a>`).join("")}`:""}
     </section>
   `;
 }
 
-function filterControls() {
-  const f = state.filters;
-  return `
-    <section class="filters" aria-label="Filter tempat">
-      <div class="search-box">
-        <input id="q" type="search" placeholder="Cari tempat" value="${escapeHtml(f.q)}" />
-        <button type="button" data-reset>Reset</button>
-      </div>
-      <div class="chip-row" role="group" aria-label="Kota">
-        ${CITIES.map(
-          (city) =>
-            `<button class="chip" type="button" data-city-filter="${city.id}" aria-pressed="${f.city === city.id}">${city.label}</button>`
-        ).join("")}
-      </div>
-      <div class="filter-grid">
-        <label>Kategori
-          <select data-filter="category">
-            <option value="semua">Semua kategori</option>
-            ${CATEGORIES.map((c) => `<option value="${c.id}" ${f.category === c.id ? "selected" : ""}>${c.label}</option>`).join("")}
-          </select>
-        </label>
-        <label>Budget
-          <select data-filter="budget">
-            ${BUDGETS.map((c) => `<option value="${c.id}" ${f.budget === c.id ? "selected" : ""}>${c.label}</option>`).join("")}
-          </select>
-        </label>
-        <label>Suasana
-          <select data-filter="mood">
-            ${MOODS.map((c) => `<option value="${c.id}" ${f.mood === c.id ? "selected" : ""}>${c.label}</option>`).join("")}
-          </select>
-        </label>
-      </div>
-      <p class="form-note">Urutan mengikuti katalog contoh. Tidak ada ranking berbayar.</p>
-    </section>
-  `;
+function filterControls(){
+ const f=state.filters;
+ const summary=groups.concat([["city","Kota",CITIES]]).map(([key,,items])=>items.find(o=>o.id===f[key] && o.id!=="semua")?.label).filter(Boolean)
+ return `<section class="filters live-filter">
+   <div class="search-box"><input id="q" type="search" aria-label="Cari tempat" placeholder="Cari tempat atau menu" value="${escapeHtml(f.q)}"><button data-reset>Reset</button></div>
+   <div class="options"><button data-open="all">${tr("Semua filter")} · ${summary.length}</button>${groups.map(([key,label,items])=>`<button data-open="${key}" aria-pressed="${f[key]!=="semua"}">${f[key]==="semua"?tr(label):items.find(o=>o.id===f[key])?.label} ⌄</button>`).join("")}</div>
+ </section>`
 }
 
-function categoryRail() {
-  return `
-    <section class="section cats">
-      <div class="section-head">
-        <h2>Pilih jenis tempat</h2>
-        <a href="#/jelajah">Lihat semua</a>
-      </div>
-      <div class="cat-rail">
-        ${CATEGORY_TILES.map((tile) => {
-          const cat = CATEGORIES.find((item) => item.id === tile.id);
-          return `
-            <button class="cat-tile" type="button" data-need='${JSON.stringify({ category: tile.id })}'>
-              <img src="${assetUrl(tile.photo)}" alt="" width="${tile.w}" height="${tile.h}" style="object-position:${tile.pos}" loading="lazy" />
-              <span>${escapeHtml(cat.label)}</span>
-            </button>
-          `;
-        }).join("")}
-      </div>
-    </section>
-  `;
-}
-
-function exploreView(title) {
+function exploreResults() {
   const places = filteredPlaces();
   const list = places.length
     ? `<div class="place-grid">${places.map((place) => placeCard(place)).join("")}</div>`
-    : `<div class="empty">
-        <h2>Tidak ada tempat yang cocok</h2>
-        <p>Longgarkan filter, ganti kata pencarian, atau usulkan tempat yang menurutmu layak dicek.</p>
-        <p><button class="btn" type="button" data-reset>Reset filter</button> <a class="btn secondary" href="#/usul">Usulkan tempat</a></p>
-      </div>`;
-
+    : emptyState(
+        "Tidak ada tempat yang cocok",
+        "Longgarkan filter atau ganti kata pencarian.",
+        "",
+        ""
+      );
   return `
-    <div class="page-pad">
-      <h1 class="page-title">${title}</h1>
-      <p class="lede">Saring kota, kategori, budget, dan suasana.</p>
-      ${sampleBanner()}
-      ${filterControls()}
       <div class="view-toggle" role="group" aria-label="Tampilan">
         <button class="chip" type="button" data-pane="list" aria-pressed="${state.mobilePane === "list"}">Daftar</button>
         <button class="chip" type="button" data-pane="map" aria-pressed="${state.mobilePane === "map"}">Peta</button>
       </div>
       <div class="layout-explore ${state.mobilePane === "map" ? "show-map" : "show-list"}">
         <div class="list-col">
-          <div class="result-meta">
-            <p>${places.length} tempat dari katalog contoh</p>
-          </div>
-          ${list}
+          <div class="result-meta" aria-live="polite"><p>${places.length} ${en&&places.length===1?"place found":tr("tempat ditemukan")}</p></div>
+          ${places.length ? list : `${list}<p><a class="btn secondary" href="#/kontribusi">Usulkan tempat</a></p>`}
         </div>
         ${mapPanel(places)}
-      </div>
-      ${roadmap()}
+      </div>`;
+
+}
+
+function exploreView(title) {
+  return `
+    <div class="page-pad">
+      <h1 class="page-title">${title}</h1>
+      ${visitNote()}
+
+      ${filterControls()}
+      <div id="results">${exploreResults()}</div>
     </div>
   `;
 }
 
-function homeView() {
-  const featured = FEATURED_IDS.map((id) => PLACES.find((place) => place.id === id)).filter(Boolean);
-  return `
-    <section class="hero">
-      <picture>
-        <source media="(max-width: 720px)" srcset="${assetUrl(PHOTOS.heroMobile.src)}" />
-        <img class="hero-photo" src="${assetUrl(PHOTOS.hero.src)}" alt="${escapeHtml(PHOTOS.hero.alt)}" width="${PHOTOS.hero.w}" height="${PHOTOS.hero.h}" fetchpriority="high" data-hero-desktop-alt="${escapeHtml(PHOTOS.hero.alt)}" data-hero-mobile-alt="${escapeHtml(PHOTOS.heroMobile.alt)}" />
-      </picture>
-      <div class="hero-copy">
-        <h1>Mau ngopi di mana hari ini?</h1>
-        <p class="lede">Pilih tempat di Batu dan Malang sesuai kebutuhan, tanpa scroll panjang.</p>
-        <form class="search-box hero-search" data-home-search>
-          <input name="q" type="search" placeholder="Cari tempat atau area" />
-          <button class="btn" type="submit">Cari</button>
-        </form>
-        <div class="need-row">
-          ${NEED_SHORTCUTS.map((item) => `<button class="need" type="button" data-need='${JSON.stringify(item.filters)}'>${item.label}</button>`).join("")}
-        </div>
-      </div>
-    </section>
-    <div class="page-pad home-body">
-      ${sampleBanner()}
-      ${categoryRail()}
-      <section class="section">
-        <div class="section-head">
-          <h2>Rekomendasi kurasi</h2>
-          <a href="#/jelajah">Lihat semua</a>
-        </div>
-        <p class="section-lead">Enam titik contoh untuk mulai memilih. Belum ada skor terverifikasi.</p>
-        <div class="layout-home">
-          <div class="place-grid is-home">${featured.map((place) => placeCard(place, "feature")).join("")}</div>
-          ${mapPanel(PLACES)}
-        </div>
+function homeView(){
+  const city=state.filters.city;
+  const local=CATALOG.filter(p=>city==="semua"||p.city===city);
+  return `${cover(state.filters,escapeHtml)}
+    <div class="wrap atlas-bottom">
+      <section class="local-map">
+        <div><h2>Jelajah lewat peta</h2><p>Pilih pin untuk melihat menu, jam buka dan tautan Google Maps.</p>
+          <a href="#/peta" class="btn">Buka peta ↗</a>
+          <h3>Bujet per orang</h3><p>Estimasi sekali mampir, di luar ketentuan minimum pemesanan.</p>
+          <div class="options">${BUDGET_BANDS.slice(1).map(b=>`<button data-pick="budget" value="${b.id}">${b.label}</button>`).join("")}</div>
+        </div>${mapPanel(local)}
       </section>
-      <section class="suggest-band">
-        <div>
-          <h2>Punya tempat yang layak dicek?</h2>
-          <p>Kirim usulan. Tim BrewMap meninjau dulu sebelum tampil di peta.</p>
-          <a class="btn" href="#/usul">Usulkan tempat</a>
-        </div>
-        <figure>
-          ${shotImg(PHOTOS.suggest, PHOTOS.suggest.alt, 'loading="lazy"')}
-        </figure>
-      </section>
-      ${roadmap()}
-    </div>
-  `;
+      <div class="edition"><h2>Baru ditemukan</h2><a href="#/jelajah">Jelajah ↗</a></div>
+
+      <div class="place-grid">${local.slice(-3).reverse().map(p=>placeCard(p)).join("")}</div>
+      <div class="edition"><h2>Hidden gems</h2></div>
+      <div class="place-grid">${local.filter(p=>p.categories.includes("hidden")).map(p=>placeCard(p)).join("")}</div>
+      <section class="contribute"><h2>Punya tempat favorit?</h2><a href="#/kontribusi" class="btn">Usulkan tempat ↗</a></section>
+    </div>`;
 }
 
 function placeView(id) {
-  const place = PLACES.find((item) => item.id === id);
-  if (!place) {
-    return emptyState("Tempat tidak ada di katalog", "Kembali ke jelajah untuk melihat daftar contoh.", "#/jelajah", "Ke jelajah");
-  }
-  const saved = readSaved().includes(place.id);
-  const shot = placeShot(place);
+  const place = CATALOG.find((item) => item.id === id);
+  if (!place) return emptyState("Tempat tidak ada di katalog", "Kembali ke jelajah.", "#/jelajah", "Ke jelajah");
+  const saved = readList(SAVED_KEY).includes(place.id);
+  const visited = readList(VISITED_KEY).includes(place.id);
   return `
     <article class="detail page-pad">
       <a class="back" href="#/jelajah">Kembali ke jelajah</a>
       <div class="detail-hero">
-        <figure class="detail-photo">
-          ${shotImg(shot, `Foto ilustrasi untuk ${place.name}`)}
-          <figcaption>Foto ilustrasi, bukan foto ${escapeHtml(place.name)}.</figcaption>
-        </figure>
+        ${gallery(place, escapeHtml)}
         <header>
-          <p class="place-kicker">${cityLabel(place.city)}, ${escapeHtml(place.area)}</p>
+          <p class="place-kicker">${place.area===cityLabel(place.city)?tr("Kota Batu"):escapeHtml(place.area)+", "+cityLabel(place.city)}</p>
           <h1>${escapeHtml(place.name)}</h1>
-          <p class="lede">${escapeHtml(place.blurb)}</p>
-          <div class="tags">
-            ${place.categories.map((cat) => `<span class="tag">${escapeHtml(categoryLabel(cat))}</span>`).join("")}
-          </div>
-          <p class="detail-actions">
+          ${summary(place, escapeHtml)}
+          <div class="tags">${place.categories.map((cat) => `<span class="tag">${escapeHtml(categoryLabel(cat))}</span>`).join("")}</div>
+          <p class="detail-actions"><a class="btn" href="${place.googleMaps}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
             <button class="btn" type="button" data-save="${place.id}" aria-pressed="${saved}">${saved ? "Tersimpan di browser ini" : "Simpan di browser ini"}</button>
+            <button class="btn secondary" type="button" data-visit="${place.id}" aria-pressed="${visited}">${visited ? "Sudah ditandai dikunjungi" : "Tandai sudah dikunjungi"}</button>
+
+            <button class="btn secondary" type="button" data-compare="${place.id}">Tambah ke bandingkan</button>
           </p>
         </header>
       </div>
-      ${sampleBanner()}
-      <div class="facts">
-        <div class="fact"><small>Jam contoh, belum dicek</small><strong>${escapeHtml(place.hours)}</strong></div>
-        <div class="fact"><small>Harga contoh, belum dicek</small><strong>${escapeHtml(place.price)}</strong></div>
-        <div class="fact"><small>Alamat contoh, belum dicek</small><strong>${escapeHtml(place.address)}</strong></div>
-      </div>
-      <section class="menu-block">
-        <h2>Menu contoh</h2>
-        <p class="form-note">Daftar ini belum dicek ke tempatnya. Pakai hanya sebagai gambaran kasar.</p>
-        <ul class="menu-list">
-          ${place.menu.map((item) => `<li><span>${escapeHtml(item.name)}</span><strong>${escapeHtml(item.price)}</strong></li>`).join("")}
-        </ul>
-      </section>
+      ${details(place)}
       ${mapPanel([place])}
+      ${discussion(place)}
     </article>
   `;
 }
 
 function savedView() {
-  const ids = readSaved();
-  const places = PLACES.filter((place) => ids.includes(place.id));
+  const saved = CATALOG.filter((place) => readList(SAVED_KEY).includes(place.id));
+  const visited = CATALOG.filter((place) => readList(VISITED_KEY).includes(place.id));
   return `
     <div class="page-pad">
       <h1 class="page-title">Tersimpan</h1>
       <p class="lede">Daftar ini hanya ada di browser yang kamu pakai sekarang. Tidak perlu login.</p>
-      ${
-        places.length
-          ? `<div class="place-grid">${places.map((place) => placeCard(place)).join("")}</div>`
-          : emptyState(
-              "Belum ada yang disimpan",
-              "Buka sebuah tempat, lalu simpan. Tidak perlu login.",
-              "#/jelajah",
-              "Cari tempat"
-            )
-      }
+      ${saved.length ? `<div class="place-grid">${saved.map((place) => placeCard(place)).join("")}</div>` : emptyState("Belum ada yang disimpan", "Buka sebuah tempat, lalu simpan. Tidak perlu login.", "#/jelajah", "Cari tempat")}
+      <section class="section">
+        <h2>Sudah dikunjungi</h2>
+        ${visited.length ? `<div class="place-grid">${visited.map((place) => placeCard(place)).join("")}</div>` : `<p class="lede">Belum ada tempat yang ditandai dikunjungi.</p>`}
+      </section>
+    </div>
+  `;
+}
+
+function collectionsView() {
+  return `
+    <div class="page-pad">
+      <h1 class="page-title">Koleksi</h1>
+      <p class="lede">Temukan kedai sesuai selera.</p>
+      ${visitNote()}
+      <div class="collection-row">
+        ${COLLECTIONS.map(
+          (item) => `
+          <a class="collection-card" href="#/koleksi/${item.id}">
+            <img src="${assetUrl(item.photo)}" alt="" width="${item.w}" height="${item.h}" style="object-position:${item.pos}" />
+            <h3>${escapeHtml(item.title)}</h3>
+            <p>${escapeHtml(item.lead)}</p>
+          </a>`
+        ).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function collectionView(id) {
+  const collection = COLLECTIONS.find((item) => item.id === id);
+  if (!collection) return emptyState("Koleksi tidak ada", "Kembali ke daftar koleksi.", "#/koleksi", "Ke koleksi");
+  const places = CATALOG.filter(collection.match).filter(p=>state.filters.city==="semua" || p.city===state.filters.city);
+  return `
+    <div class="page-pad">
+      <a class="back" href="#/koleksi">Kembali ke koleksi</a>
+      <h1 class="page-title">${escapeHtml(collection.title)}</h1>
+      <p class="lede">${escapeHtml(collection.lead)}</p>
+      ${visitNote()}
+      ${places.length ? `<div class="place-grid">${places.map((place) => placeCard(place)).join("")}</div>` : emptyState("Koleksi ini kosong", "Coba jelajah dengan filter lain.", "#/jelajah", "Ke jelajah")}
+    </div>
+  `;
+}
+
+function compareView() {
+  const places = readList(COMPARE_KEY)
+    .map((id) => CATALOG.find((place) => place.id === id))
+    .filter(Boolean);
+  if (!places.length) {
+    return `<div class="page-pad">${emptyState("Belum ada yang dibandingkan", "Tambah sampai tiga tempat dari kartu atau halaman tempat.", "#/jelajah", "Cari tempat")}</div>`;
+  }
+  return `
+    <div class="page-pad">
+      <h1 class="page-title">Bandingkan</h1>
+      <p class="lede">Estimasi belanja per orang.</p>
+      ${visitNote()}
+      <div class="compare-table" role="table">
+        <div class="compare-row compare-head" role="row">
+          <span>Tempat</span>${places.map((place) => `<strong>${escapeHtml(place.name)}</strong>`).join("")}
+        </div>
+        <div class="compare-row" role="row"><span>Area</span>${places.map((place) => `<span>${place.area===cityLabel(place.city)?tr("Kota Batu"):escapeHtml(place.area)+", "+cityLabel(place.city)}</span>`).join("")}</div>
+        <div class="compare-row" role="row"><span>Per orang</span>${places.map((place) => `<span>${escapeHtml(place.price)}</span>`).join("")}</div>
+        <div class="compare-row" role="row"><span>Pesanan minimum</span>${places.map(() => `<span>Belum tercatat</span>`).join("")}</div>
+        <div class="compare-row" role="row"><span>Jam</span>${places.map((place) => `<span>${escapeHtml(place.hours)}</span>`).join("")}</div>
+      </div>
+      <p><button class="btn secondary" type="button" data-clear-compare>Kosongkan perbandingan</button></p>
     </div>
   `;
 }
 
 function suggestView() {
-  const pending = readSuggestions();
+  const pending = readList(SUGGEST_KEY);
   return `
     <div class="page-pad suggest-page">
       <div class="suggest-layout">
         <div>
-          <h1 class="page-title">Usulkan tempat</h1>
-          <p class="lede">Kirim nama dan alasan. Tim BrewMap mengecek usulan dulu sebelum tampil. Mengirim formulir tidak berarti tempat langsung masuk peta.</p>
+          <h1 class="page-title">Kontribusi</h1>
+          <p class="lede">Usulkan tempat yang belum ada, atau kirim koreksi jika kamu pemilik. Mengirim formulir tidak berarti tempat langsung masuk peta.</p>
           ${state.suggestNotice ? `<p class="ok-note" data-suggest-status>${escapeHtml(state.suggestNotice)}</p>` : ""}
           <form class="form-card form-grid" data-suggest>
+            <label>Jenis kiriman
+              <select name="kind" required>
+                <option value="usul">Usul tempat baru</option>
+                <option value="koreksi">Koreksi atau info pemilik</option>
+              </select>
+            </label>
             <label>Nama tempat
               <input name="name" required maxlength="80" />
             </label>
@@ -535,61 +513,58 @@ function suggestView() {
             <label>Area atau patokan
               <input name="area" maxlength="80" placeholder="Kayutangan atau Alun-alun Batu" />
             </label>
-            <label>Kenapa tempat ini layak dicek
+            <label>Kenapa ini layak dicek, atau apa yang perlu dikoreksi
               <textarea name="why" required maxlength="400"></textarea>
             </label>
             <p class="form-note">Usulan disimpan di browser ini sebagai antrean contoh. Tidak ada tempat yang otomatis dipublikasikan.</p>
-            <button class="btn" type="submit">Kirim usulan</button>
+            <button class="btn" type="submit">Simpan usulan demo</button>
           </form>
           ${
             pending.length
               ? `<section class="queue"><h2>Antrean di browser ini</h2><p class="form-note">Masih menunggu dicek. Belum tampil di peta.</p><ul class="menu-list">${pending
-                  .map(
-                    (item) =>
-                      `<li><span>${escapeHtml(item.name)}, ${escapeHtml(cityLabel(item.city))}</span><strong>Menunggu cek</strong></li>`
-                  )
+                  .map((item) => `<li><span>${escapeHtml(item.name)}, ${escapeHtml(cityLabel(item.city))}</span><strong>Menunggu cek</strong></li>`)
                   .join("")}</ul></section>`
               : ""
           }
         </div>
         <figure class="suggest-photo">
-          ${shotImg(PHOTOS.pastry, PHOTOS.pastry.alt)}
+          ${shotImg({ src: "/photos/croissant-latte.jpg", w: 1920, h: 1446, pos: "50% 55%" }, "Croissant mentega dan latte di meja kayu")}
         </figure>
       </div>
     </div>
   `;
 }
 
-function roadmap() {
-  return `
-    <aside class="roadmap">
-      Nanti, kalau versi pertama sudah dipakai: resto, UMKM, wisata, dan acara. Setelah itu baru kota lain, lalu mungkin Singapura dan Malaysia. Sekarang hanya kopi di Batu dan Malang.
-    </aside>
-  `;
-}
-
 function render() {
   const root = document.getElementById("app");
+  if (state.diorama) {
+    state.diorama.destroy();
+    state.diorama = null;
+  }
   const route = state.route;
+
   let view = "";
   if (route.name === "home") view = homeView();
   else if (route.name === "explore") view = exploreView("Jelajah sesuai kebutuhan");
   else if (route.name === "map") view = exploreView("Peta Batu dan Malang");
   else if (route.name === "place") view = placeView(route.id);
   else if (route.name === "saved") view = savedView();
+  else if (route.name === "collections") view = collectionsView();
+  else if (route.name === "collection") view = collectionView(route.id);
+  else if (route.name === "compare") view = compareView();
   else view = suggestView();
   root.innerHTML = chrome(view);
-  const hero = document.querySelector(".hero-photo");
-  if (hero) {
-    const mobile = window.matchMedia("(max-width: 720px)").matches;
-    hero.alt = mobile ? hero.dataset.heroMobileAlt : hero.dataset.heroDesktopAlt;
-  }
+  translate(root);
+  document.querySelector(".language").onclick=()=>{sessionStorage.setItem("lang-filters",JSON.stringify({...state.filters,q:document.querySelector(".finder input")?.value??state.filters.q}));localStorage.setItem("brewmap-lang",en?"id":"en");location.reload()};
   bind();
+  state.diorama=bindAtlas(state, render, next=>applyFiltersAndGo({ ...defaultFilters(), ...next }));
 }
 
 function applyFiltersAndGo(next) {
   state.filters = { ...state.filters, ...next };
-  location.hash = "#/jelajah";
+  if(next.city) localStorage.setItem("brewmap-city",next.city);
+  if(["map","explore"].includes(state.route.name)) render();
+  else location.hash = "#/jelajah";
 }
 
 function highlightPlace(id, on) {
@@ -598,87 +573,105 @@ function highlightPlace(id, on) {
 }
 
 function bind() {
+  bindFinder(document.querySelector("[data-home-search]"),state.filters.city,escapeHtml);
+  if(state.route.name==="place")bindVenue(CATALOG.find(p=>p.id===state.route.id));
+  document.querySelector(".skip").onclick=e=>{e.preventDefault();document.querySelector("main").focus()};
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const input=document.querySelector(".finder input");
+    if(input) state.filters.q=input.value;
+    applyTheme(currentTheme() === "dark" ? "light" : "dark");
+    render();
+  });
+
   document.querySelector("[data-home-search]")?.addEventListener("submit", (event) => {
     event.preventDefault();
     const q = new FormData(event.currentTarget).get("q")?.toString() ?? "";
-    applyFiltersAndGo({ q });
-  });
-
-  document.querySelectorAll("[data-need]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const extra = JSON.parse(button.getAttribute("data-need"));
-      state.filters = { ...defaultFilters(), ...extra };
-      location.hash = "#/jelajah";
-    });
+    applyFiltersAndGo({...defaultFilters(),q,city:queryCity(q,state.filters.city)});
   });
 
   const search = document.getElementById("q");
-  search?.addEventListener("input", (event) => {
-    state.filters.q = event.currentTarget.value;
-    render();
-    const again = document.getElementById("q");
-    if (again) {
-      again.focus();
-      const len = again.value.length;
-      again.setSelectionRange(len, len);
-    }
-  });
-
-  document.querySelectorAll("[data-filter]").forEach((select) => {
-    select.addEventListener("change", (event) => {
-      state.filters[event.currentTarget.getAttribute("data-filter")] = event.currentTarget.value;
-      render();
+  let frame;
+  search?.addEventListener("input", event => {
+    if(event.isComposing)return;
+    state.filters.q = search.value;
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      if(!search.isConnected)return;
+      const results=document.getElementById("results");
+      results.innerHTML=exploreResults();
+      translate(results);
+      bindResults(results);
     });
   });
-
-  document.querySelectorAll("[data-city-filter]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.filters.city = button.getAttribute("data-city-filter");
-      render();
-    });
-  });
+  bindResults(document);
 
   document.querySelectorAll("[data-reset]").forEach((button) => {
     button.addEventListener("click", () => {
-      state.filters = defaultFilters();
+      state.filters = {...defaultFilters(),city:"semua"};
+      localStorage.setItem("brewmap-city","semua");
       state.selectedPin = null;
       render();
     });
   });
 
-  document.querySelectorAll("[data-pane]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.mobilePane = button.getAttribute("data-pane");
+  function bindResults(scope){
+    scope.querySelectorAll("[data-pane]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.mobilePane = button.getAttribute("data-pane");
+        render();
+      });
+    });
+
+    scope.querySelectorAll("[data-save]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleIn(SAVED_KEY, button.getAttribute("data-save"));
+        render();
+      });
+    });
+
+    scope.querySelectorAll("[data-visit]").forEach((button) => {
+      button.addEventListener("click", () => {
+        toggleIn(VISITED_KEY, button.getAttribute("data-visit"));
+        render();
+      });
+    });
+
+    scope.querySelectorAll("[data-compare]").forEach((button) => {
+      button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const id = button.getAttribute("data-compare");
+        const current = readList(COMPARE_KEY).filter((item) => item !== id);
+        if (!readList(COMPARE_KEY).includes(id)) current.unshift(id);
+        writeList(COMPARE_KEY, current.slice(0, 3));
+        location.hash = "#/bandingkan";
+      });
+    });
+
+    scope.querySelector("[data-clear-compare]")?.addEventListener("click", () => {
+      writeList(COMPARE_KEY, []);
       render();
     });
-  });
 
-  document.querySelectorAll("[data-save]").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      toggleSaved(button.getAttribute("data-save"));
-      render();
+    scope.querySelectorAll("[data-pin]").forEach((button) => {
+      const id = button.getAttribute("data-pin");
+      button.addEventListener("click", () => {
+        state.selectedPin = id;
+        location.hash = `#/tempat/${id}`;
+      });
+      button.addEventListener("pointerenter", () => highlightPlace(id, true));
+      button.addEventListener("pointerleave", () => highlightPlace(id, false));
+      button.addEventListener("focus", () => highlightPlace(id, true));
+      button.addEventListener("blur", () => highlightPlace(id, false));
     });
-  });
 
-  document.querySelectorAll("[data-pin]").forEach((button) => {
-    const id = button.getAttribute("data-pin");
-    button.addEventListener("click", () => {
-      state.selectedPin = id;
-      location.hash = `#/tempat/${id}`;
+    scope.querySelectorAll("[data-place]").forEach((card) => {
+      const id = card.getAttribute("data-place");
+      card.addEventListener("pointerenter", () => highlightPlace(id, true));
+      card.addEventListener("pointerleave", () => highlightPlace(id, false));
     });
-    button.addEventListener("pointerenter", () => highlightPlace(id, true));
-    button.addEventListener("pointerleave", () => highlightPlace(id, false));
-    button.addEventListener("focus", () => highlightPlace(id, true));
-    button.addEventListener("blur", () => highlightPlace(id, false));
-  });
-
-  document.querySelectorAll("[data-place]").forEach((card) => {
-    const id = card.getAttribute("data-place");
-    card.addEventListener("pointerenter", () => highlightPlace(id, true));
-    card.addEventListener("pointerleave", () => highlightPlace(id, false));
-  });
+  }
 
   document.querySelector("[data-suggest]")?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -689,8 +682,9 @@ function bind() {
       render();
       return;
     }
-    const next = readSuggestions();
+    const next = readList(SUGGEST_KEY);
     next.unshift({
+      kind: data.kind || "usul",
       name: data.name.trim(),
       city: data.city,
       area: (data.area || "").trim(),
@@ -698,8 +692,7 @@ function bind() {
       status: "pending",
     });
     localStorage.setItem(SUGGEST_KEY, JSON.stringify(next.slice(0, 20)));
-    state.suggestNotice =
-      "Usulan masuk. Tim BrewMap mengecek dulu sebelum tampil di peta. Tempat ini belum dipublikasikan.";
+    state.suggestNotice = "Usulan tersimpan di browser ini. Tempat ini belum masuk peta dan belum dipublikasikan.";
     form.reset();
     render();
     window.scrollTo(0, 0);
@@ -709,8 +702,36 @@ function bind() {
 window.addEventListener("hashchange", () => {
   state.route = parseRoute();
   if (state.route.name !== "place") state.selectedPin = null;
+  if (state.route.name === "map") state.mobilePane = "map";
+  if (state.route.name === "explore") state.mobilePane = "list";
+  if(state.route.name==="home") state.filters={...defaultFilters(),city:state.filters.city};
   render();
   window.scrollTo(0, 0);
 });
 
 render();
+function priceList(p){
+ const ref=p.priceReference; if(!ref)return "";
+ const label=ref.kind==="delivery"?(en?"Delivery price reference":"Referensi harga pesan antar"):(en?"Receipt from ":"Struk tanggal ")+ref.date;
+ return `<h3>${label}</h3><ul class="menu-list">${Object.entries(ref.items).map(([item,price])=>`<li><span>${escapeHtml(item)}</span><strong>Rp${price.toLocaleString("id-ID")}</strong></li>`).join("")}</ul>`
+}
+function details(p){
+ const link=(href,name)=>`<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)} ↗</a>`
+ const row=(label,value)=>`<div class="fact"><small>${tr(label)}</small><strong>${value||tr("Belum tercatat")}</strong></div>`
+ return `<div class="facts">
+ ${row("Alamat",escapeHtml(p.address))}
+ ${row("Estimasi per orang",p.price)}
+ ${row("Fasilitas",FACILITIES.filter(o=>p.tags.includes(o.id)).map(o=>o.label).join(" · "))}
+ ${row("Telepon",p.phone&&link("tel:"+p.phone,p.phone))}
+ ${row("Instagram",p.instagram&&link(p.instagram,"@"+p.instagram.split("/")[3]))}
+ ${p.tiktok?row("Social",link(p.tiktok,"TikTok")+" · "+link(p.facebook,"Facebook")):""}
+ ${row("Akses kursi roda",null)}
+ </div>
+ <div class="coffee-info"><section><h2>Jam buka · WIB</h2>
+ <ul class="menu-list">${days.map((day,i)=>`<li><span>${day}</span><strong>${p.schedule?.[i]||tr("Tidak tercantum")}</strong></li>`).join("")}</ul></section>
+ <section><h2>Pilihan menu</h2><p>${p.menu.map(m=>escapeHtml(en?m.name.replace("promo pagi, cek ketersediaan","morning offer, check availability").replace("musiman","seasonal"):m.name)).join(" · ")||tr("Belum tercatat")}</p>
+ ${priceList(p)}<p class="form-note">Harga satuan dan minimum pembelian belum terkonfirmasi.</p>
+ <h2 id="sources" tabindex="-1">Sumber</h2>
+ <p>${p.sourceUrls.map(url=>link(url,new URL(url).hostname.replace("www.","")+(/amstirdam/.test(url)?new URL(url).pathname:""))).join(" · ")}</p>
+ <p class="form-note">Dikurasi 25 Desember 2026. Data publik belum dikonfirmasi pemilik. Pastikan kembali sebelum berkunjung.</p></section></div>`
+}
