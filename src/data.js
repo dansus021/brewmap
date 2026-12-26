@@ -23,7 +23,7 @@ export const CATALOG=db.venues.map(p=>{
  const band={"≤ Rp25rb":"low","Rp25rb–Rp50rb":"mid","Rp50rb–Rp75rb":"high","Rp75rb–Rp150rb":"premium"}[p.spend]
  const choices=labels.filter(o=>tags.includes(o.id)).map(o=>o.id)
  const categories=[...new Set([...choices,...types])]
- const bands=band?[band]:({"Rp50rb–Rp150rb":["high","premium"],"Rp35rb–Rp95rb":["mid","high","premium"],"< Rp50rb":["low","mid"],"≤ Rp50rb":["low","mid"]}[p.spend]||[])
+ const bands=band?[band]:({"Rp50rb–Rp150rb":["high","premium"],"Rp35rb–Rp95rb":["mid","high","premium"],"< Rp50rb":["mid"],"≤ Rp50rb":["mid"]}[p.spend]||[])
  const price=p.spend.replaceAll("rb",en?"k":".000")+(en?" / person":" / orang")
  const hours=()=>tr("Hari ini")+" · "+(p.hours?.[today()]||tr("Tidak tercantum"))
  return {...p,types,categories,band,bands,price,schedule:p.hours,get hours(){return hours()},blurb:p.menu.slice(0,4).join(" · "),menu:p.menu.map(name=>({name}))}
