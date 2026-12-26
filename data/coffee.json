@@ -1,0 +1,2010 @@
+{
+  "checkedOn": "2026-12-25",
+  "timezone": "Asia/Jakarta",
+  "venues": [
+    {
+      "id": "le-om-batu-kota-alun-alun",
+      "name": "LE.OM",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Ikhwan Hadi No.14, Ngaglik, Kec. Batu, Kota Batu, Jawa Timur 65311",
+      "lat": -7.870125,
+      "lng": 112.520525,
+      "googleMaps": "https://maps.google.com/?cid=7307870307000541169",
+      "phone": "+6285179787320",
+      "instagram": null,
+      "hours": [
+        null,
+        "08:00–20:00",
+        "08:00–20:00",
+        "08:00–20:00",
+        "08:00–20:00",
+        "08:00–20:00",
+        "08:00–20:00"
+      ],
+      "spend": "Rp50rb–Rp75rb",
+      "menu": [
+        "Specialty coffee"
+      ],
+      "tags": [
+        "specialty",
+        "slow-bar",
+        "parking",
+        "family",
+        "groups",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/le-om-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kopi-sontoloyo-batu-selecta-bumiaji",
+      "name": "Kopi Sontoloyo",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "5G7R+4R6, Rekesan, Bulukerto, Kec. Bumiaji, Kota Batu, Jawa Timur 65334",
+      "lat": -7.837214,
+      "lng": 112.54201,
+      "googleMaps": "https://maps.google.com/?cid=7635211280029303956",
+      "phone": "+6281288858289",
+      "instagram": "https://www.instagram.com/kopi_sontoloyo/",
+      "hours": [
+        "10:00–21:00",
+        "10:00–21:00",
+        "10:00–21:00",
+        "10:00–21:00",
+        "10:00–21:00",
+        "10:00–21:00",
+        "10:00–21:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Jadah",
+        "Nasi paru kulit goreng"
+      ],
+      "tags": [
+        "mountain",
+        "outdoor",
+        "wifi",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kopi-sontoloyo-batu-selecta-bumiaji",
+        "https://www.detik.com/jatim/wisata/d-8190273/kopi-sontoloyo-kafe-instagramable-sentuhan-jawa-klasik-di-kota-batu"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "aftertaste-coffee-batu-batu-kota-alun-alun",
+      "name": "Aftertaste Coffee Batu",
+      "city": "batu",
+      "area": "Junrejo",
+      "address": "Jl. Sarimun No.58, Beji, Kec. Junrejo, Kota Batu, Jawa Timur 65236",
+      "lat": -7.894515,
+      "lng": 112.547297,
+      "googleMaps": "https://maps.google.com/?cid=960920419417150639",
+      "phone": "+6281230306422",
+      "instagram": "https://www.instagram.com/aftertaste.coffee/",
+      "hours": [
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Cappuccino Latte",
+        "Filter coffee",
+        "Nasi ayam lalapan"
+      ],
+      "tags": [
+        "filter",
+        "hidden",
+        "sunset",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/aftertaste-coffee-batu-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "hadar-kopi-jamu-batu-kota-alun-alun",
+      "name": "Hadar Kopi & Jamu",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Abdul Gani Atas No.24, Ngaglik, Kec. Batu, Kota Batu, Jawa Timur 65113",
+      "lat": -7.884056,
+      "lng": 112.518451,
+      "googleMaps": "https://maps.google.com/?cid=5930607454229473004",
+      "phone": "+6285235857965",
+      "instagram": "https://www.instagram.com/hadarkopijamu/",
+      "hours": [
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–23:00",
+        "10:00–21:30"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Es Kopi Susu Hadar",
+        "Stracciatella",
+        "Jamu",
+        "Nasi goreng merah",
+        "Ayam telur"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/hadar-kopi-jamu-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kedai-kopi-agsa-batu-batu-kota-alun-alun",
+      "name": "Kedai Kopi Agsa Batu",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. H Jl. Agus Salim No.17, Sisir, Kec. Batu, Kota Batu, Jawa Timur 65314",
+      "lat": -7.872731,
+      "lng": 112.527749,
+      "googleMaps": "https://maps.google.com/?cid=15098994444601053461",
+      "phone": "+62859106793634",
+      "instagram": "https://www.instagram.com/kopiagsa/",
+      "hours": [
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Espresso",
+        "Matcha susu",
+        "Kopi dingin"
+      ],
+      "tags": [
+        "outdoor",
+        "wifi",
+        "parking",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kedai-kopi-agsa-batu-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "janus-coffee-and-roastery-batu-kota-alun-alun",
+      "name": "Janus Coffee and Roastery",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Munif No.3, Sisir, Kec. Batu, Kota Batu, Jawa Timur 65314",
+      "lat": -7.871704,
+      "lng": 112.527387,
+      "googleMaps": "https://maps.google.com/?cid=14513781290864946281",
+      "phone": "+6285111403038",
+      "instagram": "https://www.instagram.com/januscoffee/",
+      "hours": [
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "06:30–23:00",
+        "06:30–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Dirty latte",
+        "Kopi susu",
+        "Magic",
+        "Matcha latte",
+        "Cokelat",
+        "Filter coffee",
+        "Pastry (promo pagi, cek ketersediaan)"
+      ],
+      "tags": [
+        "specialty",
+        "roastery",
+        "pastry",
+        "filter",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/janus-coffee-and-roastery-batu-kota-alun-alun",
+        "https://janus.coffee/"
+      ],
+      "sourceUpdated": "2026-12-20",
+      "tiktok": "https://www.tiktok.com/@januscoffee",
+      "facebook": "https://facebook.com/januscoffee"
+    },
+    {
+      "id": "circle-q-coffee-more-kota-batu-batu-kota-alun-alun",
+      "name": "CIRCLE Q coffee & more - Kota Batu",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Jl. Raya Pandanrejo No.10, Bumiaji, Kec. Bumiaji, Kota Batu, Jawa Timur 65332",
+      "lat": -7.863846,
+      "lng": 112.53507,
+      "googleMaps": "https://maps.google.com/?cid=8546251745388665432",
+      "phone": "+6281991111804",
+      "instagram": "https://www.instagram.com/circleq.id/",
+      "hours": [
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00",
+        "10:00–00:00",
+        "10:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi",
+        "Camilan"
+      ],
+      "tags": [
+        "city",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/circle-q-coffee-more-kota-batu-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "nottinghill-caf-batu-kota-alun-alun",
+      "name": "NottingHill Café",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Raya Oro-Oro Ombo No.11, Temas, Kec. Batu, Kota Batu, Jawa Timur 65135",
+      "lat": -7.884361,
+      "lng": 112.52941,
+      "googleMaps": "https://maps.google.com/?cid=10973062868384168352",
+      "phone": "+6282188002323",
+      "instagram": "https://www.instagram.com/nottinghillcafebatu/",
+      "hours": [
+        "11:00–22:00",
+        "11:00–22:00",
+        "11:00–22:00",
+        "11:00–22:00",
+        "11:00–22:00",
+        "11:00–23:00",
+        "11:00–23:00"
+      ],
+      "spend": "Rp75rb–Rp150rb",
+      "menu": [
+        "Roti",
+        "Pastry Holland Bakery",
+        "Sarapan"
+      ],
+      "tags": [
+        "bakery",
+        "pastry",
+        "parking",
+        "music",
+        "family",
+        "groups",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/nottinghill-caf-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "husgendam-coffee-batu-kota-alun-alun",
+      "name": "Husgendam Coffee",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Oro-Oro Ombo, Kec. Batu, Kota Batu, Jawa Timur 65316",
+      "lat": -7.894582,
+      "lng": 112.534199,
+      "googleMaps": "https://maps.google.com/?cid=15258089223292965541",
+      "phone": "+6281358125812",
+      "instagram": null,
+      "hours": [
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "10:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/husgendam-coffee-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kembang-gula-batu-kota-alun-alun",
+      "name": "Kembang Gula",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Kembang Gula, Jl. Panglima Sudirman No.5, RW.7, Ngaglik, Kec. Batu, Kota Batu, Jawa Timur 65312",
+      "lat": -7.870086,
+      "lng": 112.523707,
+      "googleMaps": "https://www.google.com/maps/place/Kembang+Gula/data=!4m7!3m6!1s0x2e7887001e7c4473:0xcc58a6ee7da36b7c!8m2!3d-7.8700856!4d112.5237072!16s%2Fg%2F11vsl850cn!19sChIJc0R8HgCHeC4RfGujfe6mWMw",
+      "phone": "+6281137807888",
+      "instagram": null,
+      "hours": null,
+      "spend": "Rp50rb–Rp150rb",
+      "menu": [
+        "Kopi spesialti"
+      ],
+      "tags": [
+        "specialty",
+        "mountain",
+        "parking",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kembang-gula-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "stoffel-coffee-batu-kota-alun-alun",
+      "name": "Stoffel Coffee",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Suropati Gg. VII Jl. Pesanggrahan Kusuma No.C-6, Pesanggrahan, Kec. Batu, Kota Batu, Jawa Timur 65313",
+      "lat": -7.874901,
+      "lng": 112.513758,
+      "googleMaps": "https://maps.google.com/?cid=13814963213586903479",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "06:00–18:00",
+        "06:00–18:00",
+        "06:00–18:00",
+        "06:00–18:00",
+        null,
+        "06:00–18:00",
+        "06:00–18:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Specialty coffee",
+        "Bagel",
+        "Teh"
+      ],
+      "tags": [
+        "specialty",
+        "slow-bar",
+        "hidden",
+        "parking",
+        "wfc",
+        "quiet"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/stoffel-coffee-batu-kota-alun-alun",
+        "https://radarbatu.jawapos.com/amp/wisata-kuliner/2509190001/menikmati-waktu-dengan-tenang-rekomendasi-slow-bar-di-kota-batu-yang-cocok-untuk-nongkrong-santai-sambil-menyeruput-kopi"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "pesenkopi-batu-batu-kota-alun-alun",
+      "name": "Pesenkopi Batu",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Kartini No.3, Ngaglik, Kec. Batu, Kota Batu, Jawa Timur 65311",
+      "lat": -7.870937,
+      "lng": 112.52606,
+      "googleMaps": "https://maps.google.com/?cid=11286693135669963154",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "11:00–00:00",
+        "11:00–00:00",
+        "11:00–00:00",
+        "11:00–00:00",
+        "11:00–00:00",
+        "11:00–00:00",
+        "11:00–00:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Kopi susu strong",
+        "Klepon milk"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/pesenkopi-batu-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kopi-letek-batu-kota-alun-alun",
+      "name": "Kopi Letek",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Diponegoro No.6, Sisir, Kec. Batu, Kota Batu, Jawa Timur 65314",
+      "lat": -7.871319,
+      "lng": 112.527729,
+      "googleMaps": "https://maps.google.com/?cid=403530394934717280",
+      "phone": "+6281330495973",
+      "instagram": null,
+      "hours": [
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00",
+        "12:00–00:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Es kopi",
+        "Wedang uwuh"
+      ],
+      "tags": [
+        "city",
+        "outdoor",
+        "parking",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kopi-letek-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "tomoro-coffee-gajah-mada-batu-batu-kota-alun-alun",
+      "name": "TOMORO COFFEE - Gajah Mada Batu",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Gajah Mada No.93, Ngaglik, Kec. Batu, Kota Batu, Jawa Timur 65311",
+      "lat": -7.870356,
+      "lng": 112.524887,
+      "googleMaps": "https://maps.google.com/?cid=13862855245184648255",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "08:00–22:15",
+        "08:00–22:15",
+        "08:00–22:15",
+        "08:00–22:15",
+        "08:00–22:15",
+        "08:00–22:15",
+        "08:00–22:15"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi arabika",
+        "Cokelat pistachio",
+        "Choco Danish"
+      ],
+      "tags": [
+        "pastry",
+        "wifi",
+        "parking",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/tomoro-coffee-gajah-mada-batu-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "tjetaksaring-coffee-and-space-batu-kota-alun-alun",
+      "name": "Tjetaksaring Coffee and Space",
+      "city": "batu",
+      "area": "Batu",
+      "address": "Jl. Imam Bonjol Gg. V, Sisir, Kec. Batu, Kota Batu, Jawa Timur 65314",
+      "lat": -7.880199,
+      "lng": 112.52919,
+      "googleMaps": "https://maps.google.com/?cid=14954475172794111248",
+      "phone": "+628155528845",
+      "instagram": null,
+      "hours": [
+        null,
+        "14:00–22:00",
+        "14:00–22:00",
+        "14:00–22:00",
+        "14:00–22:00",
+        "14:00–22:00",
+        "14:00–22:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Americano",
+        "Jus tomat",
+        "Tahu tuna"
+      ],
+      "tags": [
+        "hidden",
+        "garden",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/tjetaksaring-coffee-and-space-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "d-kopi-sabin-batu-selecta-bumiaji",
+      "name": "D'Kopi Sabin",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Sumbergondo, Kec. Bumiaji, Kota Batu, Jawa Timur 65335",
+      "lat": -7.828379,
+      "lng": 112.533624,
+      "googleMaps": "https://maps.google.com/?cid=954238829902907591",
+      "phone": "+6285179797476",
+      "instagram": null,
+      "hours": [
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi",
+        "Rice bowl ayam teriyaki"
+      ],
+      "tags": [
+        "mountain",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/d-kopi-sabin-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "n-i-coffee-the-cangkul-cangar-batu-batu-selecta-bumiaji",
+      "name": "NθI COFFEE | The CangKul Cangar Batu",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Jl. Raya Sumber Brantas No.310, Sumber Brantas, Kec. Bumiaji, Kota Batu, Jawa Timur 65336",
+      "lat": -7.744026,
+      "lng": 112.532843,
+      "googleMaps": "https://maps.google.com/?cid=6351628643081337952",
+      "phone": "+6282251429242",
+      "instagram": null,
+      "hours": [
+        "10:00–19:00",
+        "10:00–19:00",
+        "10:00–19:00",
+        "10:00–19:00",
+        "10:00–19:00",
+        "10:00–19:00",
+        "10:00–19:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi"
+      ],
+      "tags": [
+        "mountain",
+        "outdoor",
+        "wifi",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/n-i-coffee-the-cangkul-cangar-batu-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "blyss-cafe-batu-selecta-bumiaji",
+      "name": "BLYSS CAFE",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "4GXQ+WRJ, Jl. Kopral Kasdi 2, Bumiaji, Kec. Bumiaji, Kota Batu, Jawa Timur 65331",
+      "lat": -7.850148,
+      "lng": 112.539576,
+      "googleMaps": "https://maps.google.com/?cid=4780110199222861230",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "08:00–22:00",
+        "08:00–22:00",
+        "04:00–22:00",
+        "08:00–22:00",
+        "08:00–22:00",
+        "08:00–22:00",
+        "04:00–22:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi",
+        "Camilan"
+      ],
+      "tags": [
+        "mountain",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/blyss-cafe-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "de-potrek-coffee-batu-batu-selecta-bumiaji",
+      "name": "De Potrek Coffee Batu",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Jl. Pangeran Diponegoro No.19X, Tulungrejo, Kec. Bumiaji, Kota Batu, Jawa Timur 65336",
+      "lat": -7.820833,
+      "lng": 112.529767,
+      "googleMaps": "https://maps.google.com/?cid=9407174515884031177",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00",
+        "08:00–21:00"
+      ],
+      "spend": "Rp50rb–Rp75rb",
+      "menu": [
+        "Carbonara chicken",
+        "Chicken wings",
+        "Pisang goreng",
+        "Red velvet latte"
+      ],
+      "tags": [
+        "mountain",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/de-potrek-coffee-batu-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "sewaktu-coffee-and-eatery-batu-selecta-bumiaji",
+      "name": "Sewaktu Coffee and Eatery",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Jl. Kop. Kasdi No.2, Banaran, Bumiaji, Kec. Bumiaji, Kota Batu, Jawa Timur 65331",
+      "lat": -7.850024,
+      "lng": 112.539265,
+      "googleMaps": "https://maps.google.com/?cid=2742782061736627636",
+      "phone": "+6281335249536",
+      "instagram": null,
+      "hours": [
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–23:00",
+        "09:00–23:00",
+        "04:30–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kwetiau"
+      ],
+      "tags": [
+        "mountain",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/sewaktu-coffee-and-eatery-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "chatten-cafe-batu-selecta-bumiaji",
+      "name": "CHATTEN CAFE",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "4GXQ+WRJ, Bumiaji, Kec. Bumiaji, Kota Batu, Jawa Timur 65331",
+      "lat": -7.850608,
+      "lng": 112.53968,
+      "googleMaps": "https://maps.google.com/?cid=18109395063484171211",
+      "phone": "+6285806729500",
+      "instagram": "https://www.instagram.com/chatten.cafe/",
+      "hours": [
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "05:00–22:00",
+        "05:00–22:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Smoothies",
+        "Pisang goreng"
+      ],
+      "tags": [
+        "mountain",
+        "outdoor",
+        "parking",
+        "music",
+        "family",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/chatten-cafe-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "padda-coffee-batu-selecta-bumiaji",
+      "name": "Padda Coffee",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Jl. Raya Arjuno, Tulungrejo, Kec. Bumiaji, Kota Batu, Jawa Timur 65336",
+      "lat": -7.800466,
+      "lng": 112.525572,
+      "googleMaps": "https://maps.google.com/?cid=14722517730543081173",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "08:00–17:00",
+        "08:00–17:00",
+        "08:00–17:00",
+        "08:00–17:00",
+        "08:00–17:00",
+        "07:30–17:00",
+        "07:30–17:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Matcha",
+        "Kopi"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/padda-coffee-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "retrorika-coffee-bar-resto-batu-kota-alun-alun",
+      "name": "Retrorika - coffee bar & resto",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Bumiaji, Kec. Bumiaji, Kota Batu, Jawa Timur 65331",
+      "lat": -7.858323,
+      "lng": 112.537637,
+      "googleMaps": "https://maps.google.com/?cid=4449231927328765726",
+      "phone": "+6282132614762",
+      "instagram": "https://www.instagram.com/retrorika.id/",
+      "hours": [
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Dirty latte",
+        "Piccolo",
+        "Cappuccino",
+        "Es teh",
+        "Pisang bakar cokelat",
+        "Roti bakar"
+      ],
+      "tags": [
+        "outdoor",
+        "wifi",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/retrorika-coffee-bar-resto-batu-kota-alun-alun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "warkop-bhumirasa-batu-selecta-bumiaji",
+      "name": "Warkop Bhumirasa",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Jl. Imam Sujono No.16, Bulukerto, Kec. Bumiaji, Kota Batu, Jawa Timur 65334",
+      "lat": -7.837771,
+      "lng": 112.535149,
+      "googleMaps": "https://maps.google.com/?cid=6030168686299092771",
+      "phone": "+6282228018002",
+      "instagram": null,
+      "hours": [
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Nasi sambal tempe",
+        "Mie nyemek",
+        "Kopi"
+      ],
+      "tags": [
+        "warkop",
+        "outdoor",
+        "parking",
+        "music",
+        "family",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/warkop-bhumirasa-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "cafe-rumagunung-batu-batu-selecta-bumiaji",
+      "name": "Cafe RUMAGUNUNG Batu",
+      "city": "batu",
+      "area": "Bumiaji",
+      "address": "Gg. Tarman 65335 No.20, RT.5/RW.1, Sumbergondo, Kec. Bumiaji, Kota Batu, Jawa Timur 65335",
+      "lat": -7.830504,
+      "lng": 112.533322,
+      "googleMaps": "https://maps.google.com/?cid=16112853950444282112",
+      "phone": "+6281249642894",
+      "instagram": null,
+      "hours": [
+        "09:00–23:00",
+        "09:00–23:00",
+        "09:00–23:00",
+        "09:00–23:00",
+        "09:00–23:00",
+        "09:00–23:00",
+        "09:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Tomyum",
+        "Mie godog Jogja",
+        "Pizza",
+        "Rice bowl ayam chilli padi",
+        "Es krim"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/cafe-rumagunung-batu-batu-selecta-bumiaji"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "bleu-pastry-coffee-dieng-tidar-sukun",
+      "name": "Bleu Pastry & Coffee",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Raya Langsep No.4a, Bareng, Kec. Klojen, Kota Malang, Jawa Timur 65146",
+      "lat": -7.975742,
+      "lng": 112.612454,
+      "googleMaps": "https://maps.google.com/?cid=6751776269499679537",
+      "phone": "+6281232230903",
+      "instagram": "https://www.instagram.com/bleupastrycoffee/",
+      "hours": [
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Raspberry croissant",
+        "Kopi",
+        "Cheesecake",
+        "Chocolate Mint"
+      ],
+      "tags": [
+        "bakery",
+        "pastry",
+        "hidden",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/bleu-pastry-coffee-dieng-tidar-sukun",
+        "https://www.lemon8-app.com/%40ditaayuanitaa/7516014404589339143?region=id"
+      ],
+      "sourceUpdated": "2026-12-20",
+      "priceReference": {
+        "kind": "receipt",
+        "date": "2025-06-05",
+        "source": "https://www.lemon8-app.com/%40ditaayuanitaa/7516014404589339143?region=id",
+        "items": {
+          "Cheesecake": 40000,
+          "Chocolate Mint": 25000
+        }
+      }
+    },
+    {
+      "id": "amstirdam-coffee-roastery-soekarno-hatta-lowokwaru",
+      "name": "Amstirdam Coffee & Roastery",
+      "city": "malang",
+      "area": "Lowokwaru",
+      "address": "Ruko Soekarno Hatta Indah. D18, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+      "lat": -7.940177,
+      "lng": 112.632186,
+      "googleMaps": "https://maps.google.com/?cid=13916540328533177853",
+      "phone": "+6282125253123",
+      "instagram": "https://www.instagram.com/amstirdamcoffee/",
+      "hours": [
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00",
+        "09:00–22:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Espresso",
+        "Piccolo",
+        "Cappuccino",
+        "Cafe latte",
+        "Kopi susu",
+        "Kopi tubruk",
+        "Kopi Sejuk",
+        "Long black",
+        "Vietnam drip",
+        "V60",
+        "Kalita",
+        "French press",
+        "Tubruk specialty",
+        "Magic",
+        "Donat"
+      ],
+      "tags": [
+        "specialty",
+        "roastery",
+        "filter",
+        "outdoor",
+        "wifi",
+        "parking",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/amstirdam-coffee-roastery-soekarno-hatta-lowokwaru",
+        "https://amstirdamcoffe.com/visit",
+        "https://amstirdamcoffe.com/menu"
+      ],
+      "sourceUpdated": "2026-12-20",
+      "tiktok": "https://www.tiktok.com/@amstirdamcoffee",
+      "facebook": "https://www.facebook.com/amstirdam.coffee/"
+    },
+    {
+      "id": "alps-dessert-coffee-galunggung-dieng-tidar-sukun",
+      "name": "Alps Dessert & Coffee Galunggung",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Galunggung No.02, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65115",
+      "lat": -7.972601,
+      "lng": 112.613438,
+      "googleMaps": "https://maps.google.com/?cid=14988808290581596591",
+      "phone": "+628877120000",
+      "instagram": null,
+      "hours": [
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00",
+        "10:00–22:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Bingsoo",
+        "Es serut strawberry cheesecake",
+        "Es serut matcha",
+        "Dabu-dabu chicken"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/alps-dessert-coffee-galunggung-dieng-tidar-sukun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "malbourne-coffee-co-soekarno-hatta-lowokwaru",
+      "name": "Malbourne Coffee Co",
+      "city": "malang",
+      "area": "Blimbing",
+      "address": "Jl. Bantaran No.2D, Purwantoro, Kec. Blimbing, Kota Malang, Jawa Timur 65142",
+      "lat": -7.94982,
+      "lng": 112.638806,
+      "googleMaps": "https://maps.google.com/?cid=8221398003505431445",
+      "phone": "+6285885170000",
+      "instagram": "https://www.instagram.com/malbournecoffeeco/",
+      "hours": [
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–23:00",
+        "07:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Blueberry Forest",
+        "Croissant",
+        "Espresso-based coffee"
+      ],
+      "tags": [
+        "pastry",
+        "outdoor",
+        "parking",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/malbourne-coffee-co-soekarno-hatta-lowokwaru"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "old-money-coffee-bakery-kayutangan-ijen-klojen",
+      "name": "Old Money coffee & bakery",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Sultan Agung No.30, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111",
+      "lat": -7.975734,
+      "lng": 112.635671,
+      "googleMaps": "https://maps.google.com/?cid=4245046577387827237",
+      "phone": "+6285163735385",
+      "instagram": "https://www.instagram.com/wrg_oldmoney/",
+      "hours": [
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Bon Bon",
+        "Carribean",
+        "Roti",
+        "Pastry"
+      ],
+      "tags": [
+        "bakery",
+        "pastry",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/old-money-coffee-bakery-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "loge-bakery-coffee-and-space-kayutangan-ijen-klojen",
+      "name": "LOGE Bakery, Coffee, and Space",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "LOGE Bakery, Coffee, and Space, Jl. Doktor Sutomo No.34A, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111",
+      "lat": -7.972467,
+      "lng": 112.636442,
+      "googleMaps": "https://www.google.com/maps/place/LOGE+Bakery,+Coffee,+and+Space/data=!4m7!3m6!1s0x2dd62970524e1a89:0x69749be605c12d56!8m2!3d-7.9724669!4d112.6364416!16s%2Fg%2F11xg_zt315!19sChIJiRpOUnAp1i0RVi3BBeabdGk",
+      "phone": null,
+      "instagram": null,
+      "hours": null,
+      "spend": "Rp50rb–Rp150rb",
+      "menu": [
+        "Roti",
+        "Pastry",
+        "Kopi"
+      ],
+      "tags": [
+        "bakery",
+        "pastry",
+        "heritage"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/loge-bakery-coffee-and-space-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "casa-de-artisan-patisserie-kayutangan-ijen-klojen",
+      "name": "Casa De Artisan Patisserie",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Lamongan No.10, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.970725,
+      "lng": 112.624232,
+      "googleMaps": "https://maps.google.com/?cid=13912153680917454525",
+      "phone": "+6285555501717",
+      "instagram": null,
+      "hours": [
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00"
+      ],
+      "spend": "Rp35rb–Rp95rb",
+      "menu": [
+        "Cake signature",
+        "Chicken parmigiana",
+        "Mashed potato"
+      ],
+      "tags": [
+        "bakery",
+        "pastry",
+        "garden",
+        "outdoor",
+        "parking",
+        "quiet"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/casa-de-artisan-patisserie-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kopi-calf-signature-arjuno-malang-kayutangan-ijen-klojen",
+      "name": "Kopi Calf Signature Arjuno Malang",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Arjuno No.8, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.978895,
+      "lng": 112.627012,
+      "googleMaps": "https://maps.google.com/?cid=16829306640167320441",
+      "phone": "+6282180006183",
+      "instagram": null,
+      "hours": [
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–00:00",
+        "08:00–00:00",
+        "08:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Jefferson (musiman)",
+        "Kopi signature"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kopi-calf-signature-arjuno-malang-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "toko-kopi-jaya-ijen-kayutangan-ijen-klojen",
+      "name": "Toko Kopi Jaya, Ijen",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Buring No.53, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.969502,
+      "lng": 112.624114,
+      "googleMaps": "https://maps.google.com/?cid=4585851637131795023",
+      "phone": "+6281133332323",
+      "instagram": "https://www.instagram.com/tokokopijaya/",
+      "hours": [
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi Susu Jaya",
+        "Pastel",
+        "Risoles",
+        "Kopi Susu Mantap Jaya",
+        "Cokelat Almond",
+        "Cokelat Hazelnut",
+        "Cokelat Original",
+        "Matcha",
+        "Thai Tea",
+        "Rose Tea",
+        "Coffee Soda Tradisional",
+        "Rice Box Kare Penang"
+      ],
+      "tags": [
+        "pastry",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/toko-kopi-jaya-ijen-kayutangan-ijen-klojen",
+        "https://menukuliner.net/menu/708026/toko-kopi-jaya-ijen"
+      ],
+      "sourceUpdated": "2026-12-20",
+      "priceReference": {
+        "kind": "delivery",
+        "date": null,
+        "source": "https://menukuliner.net/menu/708026/toko-kopi-jaya-ijen",
+        "items": {
+          "Kopi Susu Mantap Jaya": 18000,
+          "Kopi Susu Jaya": 18000,
+          "Cokelat Almond": 18000,
+          "Cokelat Hazelnut": 18000,
+          "Cokelat Original": 18000,
+          "Matcha": 18000,
+          "Thai Tea": 18000,
+          "Rose Tea": 18000,
+          "Coffee Soda Tradisional": 18000,
+          "Rice Box Kare Penang": 32000
+        }
+      }
+    },
+    {
+      "id": "nakoa-soekarno-hatta-lowokwaru",
+      "name": "Nakoa",
+      "city": "malang",
+      "area": "Lowokwaru",
+      "address": "Jl. Puncak Borobudur Blok G No.502, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+      "lat": -7.936256,
+      "lng": 112.624874,
+      "googleMaps": "https://maps.google.com/?cid=12333067574614093721",
+      "phone": "+6282223451237",
+      "instagram": null,
+      "hours": [
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Shaken jelly ice tea",
+        "Tuna sandwich",
+        "Salt bread",
+        "Kopi"
+      ],
+      "tags": [
+        "outdoor",
+        "wifi",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/nakoa-soekarno-hatta-lowokwaru"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "nakoa-cafe-mayjend-panjaitan-soekarno-hatta-lowokwaru",
+      "name": "Nakoa Cafe - Mayjend Panjaitan",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Mayjend Panjaitan No.75, Penanggungan, Kec. Klojen, Kota Malang, Jawa Timur 65113",
+      "lat": -7.957561,
+      "lng": 112.6225,
+      "googleMaps": "https://maps.google.com/?cid=4125552426104695345",
+      "phone": "+6282223451237",
+      "instagram": null,
+      "hours": [
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [],
+      "tags": [
+        "outdoor",
+        "wifi",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/nakoa-cafe-mayjend-panjaitan-soekarno-hatta-lowokwaru"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "nakoa-cafe-bondowoso-dieng-tidar-sukun",
+      "name": "Nakoa Cafe Bondowoso",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Bondowoso No.14, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65115",
+      "lat": -7.967474,
+      "lng": 112.616368,
+      "googleMaps": "https://maps.google.com/?cid=12622595833400806994",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00",
+        "09:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Donat",
+        "Jasmine tea"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/nakoa-cafe-bondowoso-dieng-tidar-sukun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kot-sk-kaffe-co-dieng-tidar-sukun",
+      "name": "Kotäsk Kaffe Co.",
+      "city": "malang",
+      "area": "Sukun",
+      "address": "Jl. Raya Langsep No.2B, Pisang Candi, Kec. Sukun, Kota Malang, Jawa Timur 65146",
+      "lat": -7.975547,
+      "lng": 112.612293,
+      "googleMaps": "https://maps.google.com/?cid=2460356742245560196",
+      "phone": "+6281556433381",
+      "instagram": "https://www.instagram.com/kotask.kaffe/",
+      "hours": [
+        "00:00–23:59",
+        "00:00–23:59",
+        "00:00–23:59",
+        "00:00–23:59",
+        "00:00–23:59",
+        "00:00–23:59",
+        "00:00–23:59"
+      ],
+      "spend": "Rp50rb–Rp75rb",
+      "menu": [
+        "Nasi goreng",
+        "Pastry tuna",
+        "Donat",
+        "Waffle"
+      ],
+      "tags": [
+        "pastry",
+        "outdoor",
+        "wifi",
+        "parking",
+        "music",
+        "24h",
+        "family",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kot-sk-kaffe-co-dieng-tidar-sukun"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "toko-kopi-abah-3-kawi-kayutangan-ijen-klojen",
+      "name": "Toko Kopi Abah 3 - Kawi",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Kawi No.5, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.980686,
+      "lng": 112.626982,
+      "googleMaps": "https://maps.google.com/?cid=14826573529002520960",
+      "phone": null,
+      "instagram": "https://www.instagram.com/tokokopi.abah/",
+      "hours": [
+        "08:00–02:00",
+        "08:00–02:00",
+        "08:00–02:00",
+        "08:00–02:00",
+        "08:00–02:00",
+        "08:00–02:00",
+        "08:00–02:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi susu signature",
+        "Ice coffee signature"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "groups",
+        "wfc",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/toko-kopi-abah-3-kawi-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kopi-1922-kayutangan-ijen-klojen",
+      "name": "Kopi 1922",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Arjuno No.30 RW 1 RT 1, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65111",
+      "lat": -7.977271,
+      "lng": 112.627666,
+      "googleMaps": "https://maps.google.com/?cid=12243642818660421563",
+      "phone": "+6281212101922",
+      "instagram": "https://www.instagram.com/kopi.1922/",
+      "hours": [
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00",
+        "08:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi susu fresh milk",
+        "Kopi oat milk",
+        "Kopi distilled"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "groups",
+        "wfc",
+        "quiet",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kopi-1922-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kopi-calf-signature-soehat-malang-soekarno-hatta-lowokwaru",
+      "name": "Kopi Calf Signature Soehat Malang",
+      "city": "malang",
+      "area": "Lowokwaru",
+      "address": "Jl. Soekarno Hatta No.80, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142",
+      "lat": -7.937786,
+      "lng": 112.628375,
+      "googleMaps": "https://maps.google.com/?cid=11543075055874024382",
+      "phone": "+6285133844625",
+      "instagram": null,
+      "hours": [
+        "08:00–00:00",
+        "08:00–00:00",
+        "08:00–00:00",
+        "08:00–00:00",
+        "08:00–00:00",
+        "07:00–00:00",
+        "07:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Kopi"
+      ],
+      "tags": [
+        "outdoor",
+        "wifi",
+        "parking",
+        "family",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kopi-calf-signature-soehat-malang-soekarno-hatta-lowokwaru"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "rumah-sahabat-coffee-soekarno-hatta-lowokwaru",
+      "name": "Rumah Sahabat Coffee",
+      "city": "malang",
+      "area": "Lowokwaru",
+      "address": "Jl. Bunga Monstera No.5, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141",
+      "lat": -7.946607,
+      "lng": 112.622059,
+      "googleMaps": "https://maps.google.com/?cid=14499740602820147884",
+      "phone": "+6281232116476",
+      "instagram": null,
+      "hours": [
+        "10:00–23:00",
+        "10:00–23:00",
+        "10:00–23:00",
+        "10:00–23:00",
+        "10:00–23:00",
+        "10:00–23:00",
+        "10:00–23:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Mie Yakuza",
+        "Gyoza",
+        "Matcha"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "groups",
+        "wfc",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/rumah-sahabat-coffee-soekarno-hatta-lowokwaru"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "haya-espresso-bar-sawojajar-blimbing",
+      "name": "Haya Espresso Bar",
+      "city": "malang",
+      "area": "Kedungkandang",
+      "address": "Jalan Danau Maninjau Selatan Dalam Blok D1 No.D26, Sawojajar, Kec. Kedungkandang, Kota Malang, Jawa Timur 65139",
+      "lat": -7.979451,
+      "lng": 112.655688,
+      "googleMaps": "https://maps.google.com/?cid=8545144647134207408",
+      "phone": "+6289508136545",
+      "instagram": "https://www.instagram.com/haya.espressobar/",
+      "hours": [
+        "07:00–21:00",
+        "07:00–21:00",
+        "07:00–21:00",
+        "07:00–21:00",
+        "07:00–21:00",
+        "07:00–21:00",
+        "07:00–21:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Japanese iced coffee",
+        "Dirty latte",
+        "Black Magic",
+        "Kopi gula aren",
+        "Espresso"
+      ],
+      "tags": [
+        "specialty",
+        "filter",
+        "outdoor",
+        "wifi",
+        "parking",
+        "groups",
+        "wfc",
+        "quiet",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/haya-espresso-bar-sawojajar-blimbing"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "klodjen-djaja-1956-kayutangan-ijen-klojen",
+      "name": "Klodjen Djaja 1956",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Cokroaminoto No.2, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111",
+      "lat": -7.973217,
+      "lng": 112.636838,
+      "googleMaps": "https://maps.google.com/?cid=7710238174315821296",
+      "phone": "+6282231738777",
+      "instagram": null,
+      "hours": [
+        "06:30–23:00",
+        "06:30–23:00",
+        "06:30–23:00",
+        "06:30–23:00",
+        "06:30–23:00",
+        "06:30–23:00",
+        "06:30–23:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Kopi arabika Buleleng",
+        "Es kopi susu",
+        "Es cokelat",
+        "Kue marmer"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/klodjen-djaja-1956-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "warkop-djenaka-kayutangan-ijen-klojen",
+      "name": "Warkop Djenaka",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Warkop Djenaka, Jl. Bromo No.50, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.973856,
+      "lng": 112.627652,
+      "googleMaps": "https://www.google.com/maps/place/Warkop+Djenaka/data=!4m7!3m6!1s0x2dd629a844944867:0x2daa5d119d929ce9!8m2!3d-7.973856!4d112.6276518!16s%2Fg%2F11x5gt_qqz!19sChIJZ0iURKgp1i0R6ZySnRFdqi0",
+      "phone": "+6285646792008",
+      "instagram": null,
+      "hours": null,
+      "spend": "< Rp50rb",
+      "menu": [
+        "Kopi"
+      ],
+      "tags": [
+        "warkop",
+        "heritage"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/warkop-djenaka-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kayutangan-coffee-and-gelato-kayutangan-ijen-klojen",
+      "name": "Kayutangan Coffee and Gelato",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Jenderal Basuki Rahmat No.56, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.97714,
+      "lng": 112.629495,
+      "googleMaps": "https://maps.google.com/?cid=14289899142391400674",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "08:00–00:00",
+        "08:00–00:00",
+        "08:00–00:00",
+        "08:00–00:00",
+        "08:00–00:00",
+        "00:00–23:59",
+        "08:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Gelato cookies & cream",
+        "Americano"
+      ],
+      "tags": [
+        "sunset",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kayutangan-coffee-and-gelato-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "toko-kopi-koopen-kayutangan-ijen-klojen",
+      "name": "TOKO KOPI KOOPEN",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Trunojoyo No.A1, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111",
+      "lat": -7.973539,
+      "lng": 112.636758,
+      "googleMaps": "https://maps.google.com/?cid=14455114192675764841",
+      "phone": "+6281333492747",
+      "instagram": null,
+      "hours": [
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "13:00–23:00",
+        "06:00–23:00",
+        "06:00–23:00"
+      ],
+      "spend": "≤ Rp25rb",
+      "menu": [
+        "Coffee cube latte",
+        "Es cokelat"
+      ],
+      "tags": [
+        "outdoor",
+        "parking",
+        "groups",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/toko-kopi-koopen-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "pengyu-kopitiam-kayutangan-ijen-klojen",
+      "name": "Pengyu Kopitiam",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Jenderal Basuki Rahmat No.6 C7, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.979534,
+      "lng": 112.630695,
+      "googleMaps": "https://maps.google.com/?cid=16647541624118207610",
+      "phone": null,
+      "instagram": "https://www.instagram.com/pengyukopitiam/",
+      "hours": [
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00",
+        "07:00–22:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Nasi ayam kung pao",
+        "Nasi pot daging sapi"
+      ],
+      "tags": [
+        "kopitiam",
+        "outdoor",
+        "parking",
+        "family",
+        "groups",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/pengyu-kopitiam-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "titik-koma-kayutangan-kayutangan-ijen-klojen",
+      "name": "Titik Koma Kayutangan",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Jenderal Basuki Rahmat No.24B, RW.3, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.978773,
+      "lng": 112.629624,
+      "googleMaps": "https://maps.google.com/?cid=8789385312575151607",
+      "phone": "+6287800075999",
+      "instagram": "https://www.instagram.com/kopititikkoma/",
+      "hours": [
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–23:00",
+        "07:00–00:00",
+        "07:00–00:00",
+        "07:00–00:00"
+      ],
+      "spend": "Rp25rb–Rp50rb",
+      "menu": [
+        "Super peach americano",
+        "Iced caramel latte",
+        "Caramel latte macchiato"
+      ],
+      "tags": [
+        "specialty",
+        "parking",
+        "groups",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/titik-koma-kayutangan-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    },
+    {
+      "id": "kopi-wojo-malang-kayutangan-ijen-klojen",
+      "name": "Kopi Wojo Malang",
+      "city": "malang",
+      "area": "Klojen",
+      "address": "Jl. Jenderal Basuki Rahmat Jl. Jenderal Bauki Rahmat Gg. 4 No.930, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119",
+      "lat": -7.978994,
+      "lng": 112.628798,
+      "googleMaps": "https://maps.google.com/?cid=12292768135286716002",
+      "phone": null,
+      "instagram": null,
+      "hours": [
+        "08:00–22:00",
+        "08:00–22:00",
+        "08:00–22:00",
+        "08:00–22:00",
+        "08:00–22:00",
+        "08:00–22:00",
+        "08:00–22:00"
+      ],
+      "spend": "≤ Rp50rb",
+      "menu": [
+        "Kopi Jowo",
+        "Americano"
+      ],
+      "tags": [
+        "parking",
+        "groups",
+        "quiet",
+        "heritage",
+        "social"
+      ],
+      "sourceUrls": [
+        "https://eatout.id/tempat/kopi-wojo-malang-kayutangan-ijen-klojen"
+      ],
+      "sourceUpdated": "2026-12-20"
+    }
+  ]
+}
