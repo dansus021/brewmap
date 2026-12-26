@@ -1,6 +1,6 @@
 # BrewMap · Batu & Malang
 
-[coffee.json](coffee.json) berisi 50 usaha di Kota Batu dan Kota Malang. Data dihimpun 25 Desember 2026 untuk pencarian tempat ngopi. Semua foto di aplikasi adalah ilustrasi. Data bukan hasil verifikasi di lokasi.
+[coffee.json](coffee.json) berisi 50 usaha di Kota Batu dan Kota Malang. Data dihimpun 25 Desember 2026 untuk pencarian tempat ngopi. Foto kedai memiliki tautan sumber di galeri. Gambar pada diorama dan koleksi bersifat ilustratif. Data bukan hasil verifikasi di lokasi.
 
 ## Cara membaca
 
@@ -20,3 +20,9 @@
 priceReference memakai IDR per item. Jenis receipt berasal dari struk pengunjung dengan tanggal pembelian, sedangkan delivery berasal dari daftar pesan antar pihak ketiga. Harga tersebut hanya referensi historis dan tidak menunjukkan harga makan di tempat saat ini. Sumber tambahan berupa tautan pada situs Janus dan Amstirdam dipakai untuk akun Instagram, TikTok, dan Facebook kedua kedai.
 
 Item prices in IDR are historical receipt or third-party delivery references only. They are not current dine-in quotes. Social profiles for Janus and Amstirdam were linked from their websites.
+
+## Galeri, ringkasan, dan komentar
+
+- galleries.json menghubungkan id kedai dengan foto yang dimuat dari situs penerbit, tautan kredit, dan profil Instagram tambahan. Foto tidak disalin ke repositori. Atribusi menunjukkan sumber tampilan, bukan konfirmasi hak cipta atau izin distribusi ulang. Periksa cabang sebelum menambah foto. Profil bermerek dapat memuat lokasi lain. Jika sumber hilang, hapus entri foto dan pertahankan tautan Maps.
+- summaries.json memuat ringkasan AI dalam bahasa Indonesia dan Inggris berdasarkan data katalog. Tidak ada panggilan model saat membuka laman. Periksa ulang ringkasan saat data kedai berubah.
+- Setiap diskusi memakai satu GitHub Issue publik dengan judul [BrewMap] diikuti spasi dan id kedai. Pengunjung mengonfirmasi sendiri penerbitan di GitHub. BrewMap membaca 100 issue terbuka terbaru dan menampilkan hingga 10 balasan awal per utas. Tautan diskusi tetap tersedia jika kuota API tercapai. Tidak ada token GitHub di aplikasi.
