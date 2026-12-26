@@ -171,6 +171,9 @@ function shotImg(shot, alt, extra = "") {
 
 function icon(name) {
   const icons = {
+    pin: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    visit: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>`,
+    compare: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/><path d="M5.5 9h2m9 0h2M5.5 13h2m9 0h2"/></svg>`,
     save: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M7 4h10v16l-5-3-5 3z"/></svg>`,
     saved: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4h10v16l-5-3-5 3z"/></svg>`,
     sun: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>`,
@@ -392,11 +395,11 @@ function placeView(id) {
           <h1>${escapeHtml(place.name)}</h1>
           ${summary(place, escapeHtml)}
           <div class="tags">${place.categories.map((cat) => `<span class="tag">${escapeHtml(categoryLabel(cat))}</span>`).join("")}</div>
-          <p class="detail-actions"><a class="btn" href="${place.googleMaps}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-            <button class="btn" type="button" data-save="${place.id}" aria-pressed="${saved}">${saved ? "Tersimpan di browser ini" : "Simpan di browser ini"}</button>
-            <button class="btn secondary" type="button" data-visit="${place.id}" aria-pressed="${visited}">${visited ? "Sudah ditandai dikunjungi" : "Tandai sudah dikunjungi"}</button>
+          <p class="detail-actions"><a class="btn" href="${place.googleMaps}" target="_blank" rel="noopener noreferrer">${icon("pin")}<span>Google Maps ↗</span></a>
+            <button class="btn" type="button" data-save="${place.id}" aria-pressed="${saved}">${icon(saved ? "saved" : "save")}<span>${saved ? "Tersimpan di browser ini" : "Simpan di browser ini"}</span></button>
+            <button class="btn secondary" type="button" data-visit="${place.id}" aria-pressed="${visited}">${icon("visit")}<span>${visited ? "Sudah ditandai dikunjungi" : "Tandai sudah dikunjungi"}</span></button>
 
-            <button class="btn secondary" type="button" data-compare="${place.id}">Tambah ke bandingkan</button>
+            <button class="btn secondary" type="button" data-compare="${place.id}">${icon("compare")}<span>Tambah ke bandingkan</span></button>
           </p>
         </header>
       </div>

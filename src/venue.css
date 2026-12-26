@@ -41,3 +41,26 @@
  .detail-photo figcaption{gap:10px}
  .slide-controls{flex-basis:100%}
 }
+
+/* BrewMap venue headings and action icons */
+.detail {
+  --venue-heading: #4d7090;
+}
+[data-mode="dark"] .detail {
+  --venue-heading: #a4c5e0;
+}
+.detail .ai-note h2,
+.detail .coffee-info h2,
+.detail .coffee-info h3,
+.detail .discussion h2 {
+  color: var(--venue-heading);
+}
+.detail-actions .btn {
+  gap: 8px;
+  text-align: center;
+}
+.detail-actions .btn > svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+}
